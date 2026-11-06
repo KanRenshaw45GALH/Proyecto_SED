@@ -4,7 +4,7 @@ const router = express.Router();
 
 const {
     listarProductos
-} = require('../controllers/productoscontroller');
+} = require('../controllers/productosController');
 
 // GET /api/productos
 router.get('/', listarProductos);
