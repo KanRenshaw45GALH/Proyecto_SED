@@ -298,6 +298,44 @@ BEGIN
     DELETE FROM Usuarios WHERE ID_Usuario = @ID_Usuario;
 END;
 
+/**Procedimiento para crear venta**/
+CREATE OR ALTER PROCEDURE sp_CrearVenta
+    @ID_Usuario INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @Factura_Codigo INT = FLOOR(RAND() * (999999 - 100000 + 1)) + 100000;
+    
+    INSERT INTO Ventas (Factura_Codigo, Fecha_Compra, ID_Usuario, Monto_Total, Metodo_Pago, Estado_Pago)
+    VALUES (@Factura_Codigo, GETDATE(), @ID_Usuario, 0.00, 'Tarjeta', 'Pendiente');
+
+    SELECT SCOPE_IDENTITY() AS ID_Venta, @Factura_Codigo AS Factura_Codigo;
+END;
+
+/**Procedimiento para agregar detalle de venta**/
+CREATE OR ALTER PROCEDURE sp_AgregarDetalleVenta
+    @ID_Venta INT,
+    @ID_Producto INT,
+    @Cantidad INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @Precio DECIMAL(8,2);
+    SELECT @Precio = Precio FROM Productos WHERE ID_Producto = @ID_Producto;
+
+    IF @Precio IS NULL
+    BEGIN
+        THROW 50009, 'El producto especificado no existe.', 1;
+    END;
+
+    INSERT INTO Detalle_Venta (ID_Venta, ID_Producto, Cantidad, Precio_Unitario, Subtotal)
+    VALUES (@ID_Venta, @ID_Producto, @Cantidad, @Precio, (@Precio * @Cantidad));
+
+    UPDATE Ventas
+    SET Monto_Total = (SELECT SUM(Subtotal) FROM Detalle_Venta WHERE ID_Venta = @ID_Venta)
+    WHERE ID_Venta = @ID_Venta;
+END;
+
 /**Verificando los Procedimientos**/
 SELECT
     name AS Procedimiento,
@@ -305,9 +343,6 @@ SELECT
     modify_date AS Ultima_Modificacion
 FROM sys.procedures
 ORDER BY name;
-
-
-
 
 /**Ejemplos de Ejecuciones**/|
 EXEC sp_RegistrarProducto
