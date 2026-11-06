@@ -17,18 +17,16 @@ const crearVenta = async(req, res) => {
             .input('ID_Usuario', sql.Int, id_usuario)
             .execute('sp_CrearVenta');
 
-        const id_venta = resVenta.recordset[0].id_venta;
-        const codigo_factura = resVenta.recordset[0].codigo_factura;
+        const id_venta = resVenta.recordset[0].ID_Venta;
+        const codigo_factura = resVenta.recordset[0].Factura_Codigo; 
 
         // Registrar detalles de productos
         for(const prod of productos){
             await pool.request()
                 .input('ID_Venta', sql.Int, id_venta)
-                .input('ID_producto', sql.Int, prod.id_producto)
+                .input('ID_Producto', sql.Int, prod.id_producto)
                 .input('Cantidad', sql.Int, prod.cantidad)
-                .execute('sp_MostrarDetalleVenta');
-
-
+                .execute('sp_AgregarDetalleVenta');
         }
 
         res.status(201).json({
@@ -54,7 +52,7 @@ const confirmarPago = async(req, res) => {
 
     const resultado = await pool.request()
         .input('ID_Venta', sql.Int, id_venta)
-        .input('MetodoPago', sql.VarChar(25), metodoPago)
+        .input('Metodo_Pago', sql.VarChar(20), metodoPago)
         .execute('sp_ConfirmarPago');
 
         res.status(200).json({
@@ -79,7 +77,7 @@ const consultarFactura = async(req, res) => {
         const{codigo} = req.params;
 
         const resultado = await pool.request()
-            .input('Codigo_Factura', sql.Int, codigo)
+            .input('Factura_Codigo', sql.Int, codigo)
             .execute('sp_ConsultarFactura');
 
         if(resultado.recordset.length === 0){
