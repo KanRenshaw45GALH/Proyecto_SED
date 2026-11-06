@@ -4,18 +4,20 @@ const { poolPromise, sql } = require('/..config/database');
 const registrarUsuario = async(req, res) => {
     try{
         const pool = await poolPromise;
-        const { nombre, email, password, rol } = req.body;
-        const rolFinal = rol || 'comprador';
+        const { nombre, apellido, fecha_nacimiento, telefono, email, password } = req.body;
 
-        await pool.request()
-        .input('Nombre', sql.VarChar(100), nombre)
+        const resultado = await pool.request()
+        .input('Nombre', sql.VarChar(50), nombre)
+        .input('Apellido', sql.VarChar(50), apellido)
+        .input('Fecha_nacimiento', sql.Date, fecha_nacimiento)
+        .input('Telefono', sql.VarChar(12), telefono)
         .input('Email', sql.VarChar(100), email)
         .input('Password', sql.VarChar(255), password)
-        .input('Rol', sql.VarChar(25), rol)
-        .execute('sp_registrarUsuario');
+        .execute('sp_RegistrarUsuario');
 
         res.status(201).json({
-            mensaje: 'Usuario registrado exitosamente'
+            mensaje: 'Usuario registrado exitosamente',
+            id_usuario: resultado.recordset[0].id_usuario
         });
 
     }catch(error){
