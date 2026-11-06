@@ -3,10 +3,12 @@ require('dotenv').config();
 
 const { poolPromise } = require('./config/database');
 const productosRoutes = require('./routes/productos');
+const usuariosRoutes = require('./routes/usuarios');
 
 const app = express();
 app.use(express.json());
 app.use('/api/productos', productosRoutes);
+app.use('/api/usuarios', usuariosRoutes);
 
 // Verificar funcionamiento del servidor.
 app.get('/api/health', (req, res) => {
