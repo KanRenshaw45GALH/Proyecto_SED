@@ -269,6 +269,34 @@ BEGIN
     SELECT SCOPE_IDENTITY() AS ID_Usuario;
 END;
 
+/**Procedimiento para el Login de usuarios**/
+CREATE OR ALTER PROCEDURE sp_LoginUsuario
+ @Email VARCHAR(100),
+ @Password VARCHAR(255)
+ AS 
+ BEGIN
+    SET NOCOUNT ON;
+    SELECT ID_Usuario, Nombre, Apellido, Email, Rol
+ FROM Usuarios
+ WHERE Email = @Email and Password = @Password;
+ END;
+
+ /**Procedimiento para listar usuarios**/
+ CREATE OR ALTER PROCEDURE sp_ListarUsuarios
+ AS
+ BEGIN
+    SET NOCOUNT ON;
+    SELECT ID_Usuario, Nombre, Apellido, Email, Telefono, Rol FROM Usuarios
+END;
+
+/**Procedimiento para eliminar usuario**/
+CREATE OR ALTER PROCEDURE sp_EliminarUsuario
+    @ID_Usuario INT
+AS 
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM Usuarios WHERE ID_Usuario = @ID_Usuario;
+END;
 
 /**Verificando los Procedimientos**/
 SELECT
