@@ -7,13 +7,13 @@ const registrarUsuario = async(req, res) => {
         const { nombre, apellido, fecha_nacimiento, telefono, email, password } = req.body;
 
         const resultado = await pool.request()
-        .input('Nombre', sql.VarChar(50), nombre)
-        .input('Apellido', sql.VarChar(50), apellido)
-        .input('Fecha_nacimiento', sql.Date, fecha_nacimiento)
-        .input('Telefono', sql.VarChar(12), telefono)
-        .input('Email', sql.VarChar(100), email)
-        .input('Password', sql.VarChar(255), password)
-        .execute('sp_RegistrarUsuario');
+            .input('Nombre', sql.VarChar(50), nombre)
+            .input('Apellido', sql.VarChar(50), apellido)
+            .input('Fecha_nacimiento', sql.Date, fecha_nacimiento)
+            .input('Telefono', sql.VarChar(12), telefono)
+            .input('Email', sql.VarChar(100), email)
+            .input('Password', sql.VarChar(255), password)
+            .execute('sp_RegistrarUsuario');
 
         res.status(201).json({
             mensaje: 'Usuario registrado exitosamente',
@@ -35,9 +35,9 @@ const loginUsuario = async(req, res) => {
         const { email, password} = req.body;
 
         const resultado = await pool.request()
-        .input('Email', sql.VarChar(100), email)
-        .input('Password', sql.VarChar(255), password)
-        .execute('sp_LoginUsuario');
+            .input('Email', sql.VarChar(100), email)
+            .input('Password', sql.VarChar(255), password)
+            .execute('sp_LoginUsuario');
 
         if(resultado.recordset.length === 0){
             return res.status(401).json({
@@ -64,7 +64,7 @@ const listarUsuarios = async(req, res) => {
         const pool = await poolPromise;
 
         const resultado = await pool.request()
-        .execute('sp_ListarUsuarios');
+            .execute('sp_ListarUsuarios');
 
         res.status(200).json({
             mensaje: 'Usuarios listados exitosamente',
@@ -87,8 +87,8 @@ const eliminarUsuario = async(req, res) => {
         const { id } = req.params;
 
         await pool.request()
-        .input('Id', sql.Int, id)
-        .execute('sp_EliminarUsuario');
+            .input('Id', sql.Int, id)
+            .execute('sp_EliminarUsuario');
 
         res.status(200).json({
             mensaje: 'Usuario eliminado exitosamente'
