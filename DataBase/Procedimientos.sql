@@ -66,6 +66,103 @@ END;
 GO
 
 
+/**Procedimiento para Consultar Producto**/
+CREATE OR ALTER PROCEDURE sp_ConsultarProducto
+    @ID_Producto INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        ID_Producto,
+        Categoria,
+        Nombre,
+        Descripcion,
+        Precio,
+        Stock,
+        Estado
+    FROM Productos
+    WHERE ID_Producto = @ID_Producto
+      AND Estado = 1;
+END;
+GO
+
+
+/**Procedimiento para Editar Producto**/
+CREATE OR ALTER PROCEDURE sp_EditarProducto
+    @ID_Producto INT,
+    @Categoria VARCHAR(15),
+    @Nombre VARCHAR(70),
+    @Descripcion VARCHAR(200),
+    @Precio DECIMAL(8,2)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT EXISTS (
+        SELECT 1
+        FROM Productos
+        WHERE ID_Producto = @ID_Producto
+          AND Estado = 1
+    )
+    BEGIN
+        THROW 50001, 'El producto no existe o está desactivado.', 1;
+    END;
+
+    UPDATE Productos
+    SET
+        Categoria = @Categoria,
+        Nombre = @Nombre,
+        Descripcion = @Descripcion,
+        Precio = @Precio
+    WHERE ID_Producto = @ID_Producto
+      AND Estado = 1;
+
+    SELECT
+        ID_Producto,
+        Categoria,
+        Nombre,
+        Descripcion,
+        Precio,
+        Stock,
+        Estado
+    FROM Productos
+    WHERE ID_Producto = @ID_Producto;
+END;
+GO
+
+
+/**Procedimiento para Desactivar Producto**/
+CREATE OR ALTER PROCEDURE sp_DesactivarProducto
+    @ID_Producto INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT EXISTS (
+        SELECT 1
+        FROM Productos
+        WHERE ID_Producto = @ID_Producto
+          AND Estado = 1
+    )
+    BEGIN
+        THROW 50002, 'El producto no existe o ya está desactivado.', 1;
+    END;
+
+    UPDATE Productos
+    SET Estado = 0
+    WHERE ID_Producto = @ID_Producto;
+
+    SELECT
+        ID_Producto,
+        Nombre,
+        Estado
+    FROM Productos
+    WHERE ID_Producto = @ID_Producto;
+END;
+GO
+
+
 /**Procedimiento para Consultar Facturas**/
 CREATE OR ALTER PROCEDURE sp_ConsultarFactura
     @Factura_Codigo INT
@@ -455,4 +552,5 @@ SELECT
     modify_date AS Ultima_Modificacion
 FROM sys.procedures
 ORDER BY name;
+
 
