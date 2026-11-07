@@ -1,62 +1,139 @@
 const { poolPromise, sql } = require('../config/database');
+const bcrypt = require('bcrypt');
 
 //Registrar usuario
-const registrarUsuario = async(req, res) => {
-    try{
-        const pool = await poolPromise;
-        const { nombre, apellido, fecha_nacimiento, telefono, email, password } = req.body;
+const registrarUsuario = async (req, res) => {
+    try {
+        const {
+            nombre,
+            apellido,
+            fecha_nacimiento,
+            telefono,
+            email,
+            password
+        } = req.body;
 
-        const resultado = await pool.request()
-            .input('Nombre', sql.VarChar(50), nombre)
-            .input('Apellido', sql.VarChar(50), apellido)
-            .input('Fecha_nacimiento', sql.Date, fecha_nacimiento)
-            .input('Telefono', sql.VarChar(12), telefono)
-            .input('Email', sql.VarChar(100), email)
-            .input('Password', sql.VarChar(255), password)
-            .execute('sp_RegistrarUsuario');
-
-        res.status(201).json({
-            mensaje: 'Usuario registrado exitosamente',
-            id_usuario: resultado.recordset[0].ID_Usuario
-        });
-
-    }catch(error){
-        console.error('No se pudo registrar al usuario', error);
-        res.status(500).json({
-            mensaje: 'Error al registrar al usuario'
-        });
-    }
-};
-
-//Login de usuario
-const loginUsuario = async(req, res) => {
-    try{
-        const pool = await poolPromise;
-        const { email, password} = req.body;
-
-        const resultado = await pool.request()
-            .input('Email', sql.VarChar(100), email)
-            .input('Password', sql.VarChar(255), password)
-            .execute('sp_LoginUsuario');
-
-        if(resultado.recordset.length === 0){
-            return res.status(401).json({
-                mensaje: 'Credenciales inválidas'
+        if (
+            typeof nombre !== 'string' || !nombre.trim() ||
+            typeof apellido !== 'string' || !apellido.trim() ||
+            typeof email !== 'string' || !email.trim() ||
+            typeof password !== 'string' || !password ||
+            !fecha_nacimiento
+        ) {
+            return res.status(400).json({
+                mensaje: 'Completa todos los campos obligatorios.'
+            });
+        }
+        if (
+            nombre.trim().length > 50 ||
+            apellido.trim().length > 50 ||
+            email.trim().length > 100 ||
+            (telefono && telefono.length > 12)
+        ) {
+            return res.status(400).json({
+                mensaje: 'Uno o más campos superan la longitud permitida.'
+            });
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return res.status(400).json({
+                mensaje: 'El correo electrónico no es válido.'
+            });
+        }
+        if (password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) {
+            return res.status(400).json({
+                mensaje: 'La contraseña debe tener al menos 8 caracteres y no superar 72 bytes.'
             });
         }
 
-        res.status(200).json({
-            mensaje: 'Inicio de sesion exitoso',
-            usuario: resultado.recordset[0]
+        // Generar hash de contraseña.
+        const passwordHash = await bcrypt.hash(password, 12);
+        const pool = await poolPromise;
+
+        const resultado = await pool.request()
+            .input('Nombre', sql.VarChar(50), nombre.trim())
+            .input('Apellido', sql.VarChar(50), apellido.trim())
+            .input('Fecha_nacimiento', sql.Date, fecha_nacimiento)
+            .input('Telefono', sql.VarChar(12), telefono || null)
+            .input('Email', sql.VarChar(100), email.trim())
+            .input('Password', sql.VarChar(255), passwordHash)
+            .execute('sp_RegistrarUsuario');
+
+        res.status(201).json({
+            mensaje: 'Usuario registrado exitosamente.',
+            id_usuario: resultado.recordset[0].ID_Usuario
         });
 
-    } catch(error){
-        console.error('No se pudo iniciar sesion', error);
+    } catch (error) {
+        console.error('Error al registrar usuario:', error);
+
+        if (error.number === 50001) {
+            return res.status(409).json({
+                mensaje: 'El correo electrónico ya está registrado.'
+            });
+        }
+    
         res.status(500).json({
-            mensaje: 'Error al iniciar sesion'
+            mensaje: 'Error al registrar al usuario.'
         });
     }
 };
+
+
+//Login de usuario
+const loginUsuario = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        if (
+            typeof email !== 'string' || !email.trim() ||
+            typeof password !== 'string' || !password
+        ) {
+            return res.status(400).json({
+                mensaje: 'Debes proporcionar correo y contraseña.'
+            });
+        }
+
+        const pool = await poolPromise;
+        const resultado = await pool.request()
+            .input('Email', sql.VarChar(100), email.trim())
+            .execute('sp_LoginUsuario');
+
+        if (resultado.recordset.length === 0) {
+            return res.status(401).json({
+                mensaje: 'Credenciales inválidas.'
+            });
+        }
+
+        const usuario = resultado.recordset[0];
+        const passwordValida = await bcrypt.compare(
+            password,
+            usuario.PasswordHash
+        );
+
+        if (!passwordValida) {
+            return res.status(401).json({
+                mensaje: 'Credenciales inválidas.'
+            });
+        }
+        const {
+            PasswordHash,
+            ...datosUsuario
+        } = usuario;
+
+        res.status(200).json({
+            mensaje: 'Inicio de sesión exitoso.',
+            usuario: datosUsuario
+        });
+
+    } catch (error) {
+        console.error('Error al iniciar sesión:', error);
+
+        res.status(500).json({
+            mensaje: 'Error al iniciar sesión.'
+        });
+    }
+};
+
 
 //Listar usuarios
 const listarUsuarios = async(req, res) => {

@@ -378,15 +378,24 @@ GO
 
 /**Procedimiento para el Login de usuarios**/
 CREATE OR ALTER PROCEDURE sp_LoginUsuario
-    @Email VARCHAR(100),
-    @Password VARCHAR(255)
-AS 
+    @Email VARCHAR(100)
+AS
 BEGIN
-   SET NOCOUNT ON;
-   SELECT ID_Usuario, Nombre, Apellido, Email, Rol
-FROM Usuarios
-WHERE Email = @Email AND  PASSWORD = @Password AND Estado = 1;
+    SET NOCOUNT ON;
+
+    SELECT
+        ID_Usuario,
+        Nombre,
+        Apellido,
+        Email,
+        Rol,
+        Password AS PasswordHash
+    FROM Usuarios
+    WHERE Email = @Email
+      AND Estado = 1;
 END;
+GO
+
 
  /**Procedimiento para listar usuarios**/
 CREATE OR ALTER PROCEDURE sp_ListarUsuarios
@@ -552,5 +561,6 @@ SELECT
     modify_date AS Ultima_Modificacion
 FROM sys.procedures
 ORDER BY name;
+
 
 
