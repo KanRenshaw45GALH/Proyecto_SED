@@ -17,7 +17,7 @@ const registrarUsuario = async(req, res) => {
 
         res.status(201).json({
             mensaje: 'Usuario registrado exitosamente',
-            id_usuario: resultado.recordset[0].id_usuario
+            id_usuario: resultado.recordset[0].ID_Usuario
         });
 
     }catch(error){
@@ -31,7 +31,7 @@ const registrarUsuario = async(req, res) => {
 //Login de usuario
 const loginUsuario = async(req, res) => {
     try{
-        const pool = await poolPromise()
+        const pool = await poolPromise;
         const { email, password} = req.body;
 
         const resultado = await pool.request()
@@ -41,7 +41,7 @@ const loginUsuario = async(req, res) => {
 
         if(resultado.recordset.length === 0){
             return res.status(401).json({
-                mensaje: 'Ingrese su usuario correctamente'
+                mensaje: 'Credenciales inválidas'
             });
         }
 
@@ -64,7 +64,7 @@ const listarUsuarios = async(req, res) => {
         const pool = await poolPromise;
 
         const resultado = await pool.request()
-            .execute('sp_ListarUsuarios');
+            .execute('sp_ListarUsuarios');  
 
         res.status(200).json({
             mensaje: 'Usuarios listados exitosamente',
@@ -84,22 +84,27 @@ const listarUsuarios = async(req, res) => {
 const eliminarUsuario = async(req, res) => {
     try{
         const pool = await poolPromise;
-        const { id } = req.params;
-
-        await pool.request()
-            .input('Id', sql.Int, id)
+        const id = Number(req.params.id);
+        
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({
+                mensaje: 'El identificador del usuario no es valido'
+            });
+        }
+        const resultado = await pool.request()
+            .input('ID_Usuario', sql.Int, id)
             .execute('sp_EliminarUsuario');
 
         res.status(200).json({
-            mensaje: 'Usuario eliminado exitosamente'
+            mensaje: 'Usuario desactivado exitosamente',
+            usuario: resultado.recordset[0]
         });
 
-    } catch(error){
-        console.error('No se pudo eliminar al usuario', error);
+    } catch (error) {
+        console.error('No se pudo desactivar al usuario:', error);
         res.status(500).json({
-            mensaje: 'Error al eliminar al usuario'
+            mensaje: 'Error al desactivar al usuario'
         });
-
     }
 };
 

@@ -1,4 +1,7 @@
 /**PROCEDIMIENTOS**/
+USE MueblExpress;
+GO
+
 /**Procedimiento para Registrar Productos**/
 CREATE OR ALTER PROCEDURE sp_RegistrarProducto
     @Categoria VARCHAR(15),
@@ -25,6 +28,7 @@ BEGIN
     );
     SELECT SCOPE_IDENTITY() AS ID_Producto;
 END;
+GO
 
 
 /**Procedimiento para Actualizar Stock**/
@@ -59,6 +63,7 @@ BEGIN
     FROM Productos
     WHERE ID_Producto = @ID_Producto;
 END;
+GO
 
 
 /**Procedimiento para Consultar Facturas**/
@@ -99,6 +104,7 @@ BEGIN
         ON D.ID_Producto = P.ID_Producto
     WHERE V.Factura_Codigo = @Factura_Codigo;
 END;
+GO
 
 
 /**Procedimiento para Listar Productos**/
@@ -123,6 +129,7 @@ BEGIN
     )
     ORDER BY Categoria, Nombre;
 END;
+GO
 
 
 /**Procedimiento para Confirmar Pagos**/
@@ -225,6 +232,7 @@ BEGIN
         THROW;
     END CATCH
 END;
+GO
 
 
 /**Procedimiento para Registrar Usuarios**/
@@ -268,35 +276,70 @@ BEGIN
     );
     SELECT SCOPE_IDENTITY() AS ID_Usuario;
 END;
+GO
+
 
 /**Procedimiento para el Login de usuarios**/
 CREATE OR ALTER PROCEDURE sp_LoginUsuario
- @Email VARCHAR(100),
- @Password VARCHAR(255)
- AS 
- BEGIN
-    SET NOCOUNT ON;
-    SELECT ID_Usuario, Nombre, Apellido, Email, Rol
- FROM Usuarios
- WHERE Email = @Email and Password = @Password;
- END;
-
- /**Procedimiento para listar usuarios**/
- CREATE OR ALTER PROCEDURE sp_ListarUsuarios
- AS
- BEGIN
-    SET NOCOUNT ON;
-    SELECT ID_Usuario, Nombre, Apellido, Email, Telefono, Rol FROM Usuarios
-END;
-
-/**Procedimiento para eliminar usuario**/
-CREATE OR ALTER PROCEDURE sp_EliminarUsuario
-    @ID_Usuario INT
+    @Email VARCHAR(100),
+    @Password VARCHAR(255)
 AS 
 BEGIN
-    SET NOCOUNT ON;
-    DELETE FROM Usuarios WHERE ID_Usuario = @ID_Usuario;
+   SET NOCOUNT ON;
+   SELECT ID_Usuario, Nombre, Apellido, Email, Rol
+FROM Usuarios
+WHERE Email = @Email AND  PASSWORD = @Password AND Estado = 1;
 END;
+
+ /**Procedimiento para listar usuarios**/
+CREATE OR ALTER PROCEDURE sp_ListarUsuarios
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        ID_Usuario,
+        Nombre,
+        Apellido,
+        Email,
+        Telefono,
+        Rol,
+        Estado
+    FROM Usuarios;
+END;
+GO
+
+
+/**Procedimiento para Desactivar Usuario**/
+CREATE OR ALTER PROCEDURE sp_EliminarUsuario
+    @ID_Usuario INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT EXISTS(
+        SELECT 1
+        FROM Usuarios
+        WHERE ID_Usuario = @ID_Usuario
+        AND Estado = 1
+    )
+    BEGIN
+        THROW 50013, 'El usuario no existe o ya esta desactivado.', 1;
+    END;
+
+    UPDATE Usuarios
+    SET Estado = 0
+    WHERE ID_Usuario = @ID_Usuario;
+
+    SELECT
+        ID_Usuario,
+        Nombre,
+        Apellido,
+        Estado
+    FROM Usuarios
+    WHERE ID_Usuario = @ID_Usuario;
+END;
+GO
 
 /**Procedimiento para crear venta**/
 CREATE OR ALTER PROCEDURE sp_CrearVenta
@@ -304,13 +347,24 @@ CREATE OR ALTER PROCEDURE sp_CrearVenta
 AS
 BEGIN
     SET NOCOUNT ON;
-    DECLARE @Factura_Codigo INT = FLOOR(RAND() * (999999 - 100000 + 1)) + 100000;
-    
-    INSERT INTO Ventas (Factura_Codigo, Fecha_Compra, ID_Usuario, Monto_Total, Metodo_Pago, Estado_Pago)
-    VALUES (@Factura_Codigo, GETDATE(), @ID_Usuario, 0.00, 'Tarjeta', 'Pendiente');
 
-    SELECT SCOPE_IDENTITY() AS ID_Venta, @Factura_Codigo AS Factura_Codigo;
+    IF NOT EXISTS(
+        SELECT 1
+        FROM Usuarios
+        WHERE ID_Usuario = @ID_Usuario
+        AND Estado = 1
+    )
+    BEGIN
+        THROW 50010, 'El usuario no existe o esta inactivo.', 1;
+    END;
+    
+    INSERT INTO Ventas (ID_Usuario, Monto_Total, Estado_Pago, Metodo_Pago)
+    VALUES (@ID_Usuario, 0, 'Pendiente', NULL);
+
+    SELECT SCOPE_IDENTITY() AS Id_Venta, Factura_Codigo FROM Ventas WHERE Id_Venta = SCOPE_IDENTITY();
 END;
+GO
+
 
 /**Procedimiento para agregar detalle de venta**/
 CREATE OR ALTER PROCEDURE sp_AgregarDetalleVenta
@@ -320,21 +374,79 @@ CREATE OR ALTER PROCEDURE sp_AgregarDetalleVenta
 AS
 BEGIN
     SET NOCOUNT ON;
-    DECLARE @Precio DECIMAL(8,2);
-    SELECT @Precio = Precio FROM Productos WHERE ID_Producto = @ID_Producto;
 
-    IF @Precio IS NULL
-    BEGIN
-        THROW 50009, 'El producto especificado no existe.', 1;
-    END;
+    BEGIN TRY
+        BEGIN TRANSACTION;
+        DECLARE @Precio DECIMAL(8,2);
 
-    INSERT INTO Detalle_Venta (ID_Venta, ID_Producto, Cantidad, Precio_Unitario, Subtotal)
-    VALUES (@ID_Venta, @ID_Producto, @Cantidad, @Precio, (@Precio * @Cantidad));
+        -- Validar cantidad.
+        IF @Cantidad IS NULL OR @Cantidad <= 0
+        BEGIN
+            THROW 50011, 'La cantidad debe ser mayor que cero.', 1;
+        END;
 
-    UPDATE Ventas
-    SET Monto_Total = (SELECT SUM(Subtotal) FROM Detalle_Venta WHERE ID_Venta = @ID_Venta)
-    WHERE ID_Venta = @ID_Venta;
+        -- Verificar que la venta exista y esté pendiente.
+        IF NOT EXISTS(
+            SELECT 1
+            FROM Ventas WITH (UPDLOCK, HOLDLOCK)
+            WHERE ID_Venta = @ID_Venta
+            AND Estado_Pago = 'Pendiente'
+        )
+        BEGIN
+            THROW 50012, 'La venta no existe o ya fue procesada.', 1;
+        END;
+
+        -- Obtener el precio de un producto activo.
+        SELECT @Precio = Precio
+        FROM Productos WITH (UPDLOCK, HOLDLOCK)
+        WHERE ID_Producto = @ID_Producto
+        AND Estado = 1;
+
+        IF @Precio IS NULL
+        BEGIN
+            THROW 50009, 'El producto no existe o esta inactivo.', 1;
+        END;
+
+        -- Registrar el detalle.
+        INSERT INTO Detalle_Venta(
+            ID_Venta,
+            ID_Producto,
+            Cantidad,
+            Precio_Unitario
+        )
+        VALUES(
+            @ID_Venta,
+            @ID_Producto,
+            @Cantidad,
+            @Precio
+        );
+
+        -- Actualizar el monto de la venta.
+        UPDATE Ventas
+        SET Monto_Total = (
+            SELECT SUM(Subtotal)
+            FROM Detalle_Venta
+            WHERE ID_Venta = @ID_Venta
+        )
+        WHERE ID_Venta = @ID_Venta;
+        COMMIT TRANSACTION;
+
+        SELECT
+            ID_Venta,
+            Monto_Total
+        FROM Ventas
+        WHERE ID_Venta = @ID_Venta;
+
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
+
+        THROW;
+    END CATCH
 END;
+GO
+
 
 /**Verificando los Procedimientos**/
 SELECT
@@ -344,34 +456,3 @@ SELECT
 FROM sys.procedures
 ORDER BY name;
 
-/**Ejemplos de Ejecuciones**/|
-EXEC sp_RegistrarProducto
-    @Categoria = 'Sala',
-    @Nombre = 'Sillon moderno',
-    @Descripcion = 'Sillon de prueba',
-    @Precio = 175.00,
-    @Stock = 10;
-
-EXEC sp_ListarProductos;
-
-EXEC sp_ListarProductos 
-	@Categoria = 'Sala';
-
-EXEC sp_ActualizarStock
-    @ID_Producto = 1,
-    @NuevoStock = 20;
-
-EXEC sp_ConsultarFactura
-    @Factura_Codigo = 1;
-
-EXEC sp_RegistrarUsuario
-    @Nombre = 'Pedro',
-    @Apellido = 'Lopez',
-    @Fecha_nacimiento = '2000-05-15',
-    @Telefono = '70000000',
-    @Email = 'pedro@prueba.com',
-    @Password = 'HASH_DE_PRUEBA';
-
-EXEC sp_ConfirmarPago
-    @ID_Venta = 1,
-    @Metodo_Pago = 'Tarjeta';
