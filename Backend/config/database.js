@@ -8,7 +8,6 @@ const config = {
     server: process.env.DB_SERVER,
     port: Number(process.env.DB_PORT),
     database: process.env.DB_DATABASE,
-
     options: {
         encrypt: process.env.DB_ENCRYPT === 'true',
         trustServerCertificate:
@@ -16,7 +15,7 @@ const config = {
     }
 };
 
-// Establecer conexión.
+// Crear conexión compartida.
 const poolPromise = new sql.ConnectionPool(config)
     .connect()
     .then(pool => {
@@ -28,7 +27,5 @@ const poolPromise = new sql.ConnectionPool(config)
         throw error;
     });
 
-module.exports = {
-    sql,
-    poolPromise
-};
+// Exportar la conexión y el módulo SQL.
+module.exports = { sql, poolPromise };

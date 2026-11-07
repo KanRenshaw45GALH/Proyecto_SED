@@ -1,4 +1,4 @@
-const { poolPromise, sql } = require('/..config/database');
+const { poolPromise, sql } = require('../config/database');
 
 //Registrar usuario
 const registrarUsuario = async(req, res) => {
