@@ -100,8 +100,30 @@ const consultarFactura = async(req, res) => {
     }
 };
 
+// Listar todas las ventas
+const listarVentas = async (req, res) => {
+    try {
+        const pool = await poolPromise;
+        const resultado = await pool.request()
+            .execute('sp_ListarVentas');
+
+        res.status(200).json({
+            mensaje: 'Ventas obtenidas exitosamente',
+            cantidad: resultado.recordset.length,
+            ventas: resultado.recordset
+        });
+    } catch (error) {
+        console.error('Error al listar las ventas:', error);
+        res.status(500).json({
+            mensaje: 'No se pudieron obtener las ventas',
+            error: error.message
+        });
+    }
+};
+
 module.exports = {
     crearVenta,
     confirmarPago,
-    consultarFactura
+    consultarFactura,
+    listarVentas
 };
