@@ -554,6 +554,30 @@ END;
 GO
 
 
+/**Procedimiento para Listar Todas las Ventas**/
+CREATE OR ALTER PROCEDURE sp_ListarVentas
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        V.ID_Venta,
+        V.Factura_Codigo,
+        V.ID_Usuario,
+        U.Nombre AS Comprador_Nombre,
+        U.Apellido AS Comprador_Apellido,
+        U.Email AS Comprador_Email,
+        V.Fecha_Compra,
+        V.Monto_Total,
+        V.Estado_Pago,
+        V.Metodo_Pago
+    FROM Ventas V
+    INNER JOIN Usuarios U
+        ON V.ID_Usuario = U.ID_Usuario
+    ORDER BY V.Fecha_Compra DESC;
+END;
+GO
+
 /**Verificando los Procedimientos**/
 SELECT
     name AS Procedimiento,
