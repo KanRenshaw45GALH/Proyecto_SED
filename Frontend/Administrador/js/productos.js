@@ -35,13 +35,11 @@ async function cargarProductos(categoria = '') {
                 <td colspan="7">Cargando productos...</td>
             </tr>
         `;
-
         const ruta = categoria
             ? `/productos?categoria=${encodeURIComponent(categoria)}`
             : '/productos';
 
         const datos = await Api.get(ruta);
-
         mostrarProductos(datos.productos);
 
     } catch (error) {
@@ -52,7 +50,6 @@ async function cargarProductos(categoria = '') {
                 </td>
             </tr>
         `;
-
         console.error('Error al cargar productos:', error);
     }
 }
@@ -79,7 +76,14 @@ function mostrarProductos(productos) {
                     ${producto.Estado ? 'Activo' : 'Inactivo'}
                 </span>
             </td>
-            <td>—</td>
+            <td>
+                <button
+                    class="btn btn-editar"
+                    type="button"
+                    data-id="${producto.ID_Producto}">
+                    Editar
+                </button>
+            </td>
         </tr>
     `).join('');
 }
@@ -96,9 +100,13 @@ botonSalir.addEventListener('click', () => {
 
 
 // Elementos del formulario.
+// Elementos del formulario.
 const formularioProducto = document.getElementById('form-producto');
 const aviso = document.getElementById('aviso');
 const botonGuardar = document.getElementById('btn-guardar');
+const tituloFormulario = document.getElementById('titulo-formulario');
+const botonCancelar = document.getElementById('btn-cancelar');
+const campoId = document.getElementById('id-producto');
 
 // Mostrar mensajes al administrador.
 function mostrarAviso(mensaje, tipo) {
@@ -111,39 +119,56 @@ function mostrarAviso(mensaje, tipo) {
 formularioProducto.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    // Obtener los datos del formulario.
+    // Comprobar si estamos editando y Obtener datos.
+    const editando = Boolean(campoId.value);
     const producto = {
         Categoria: document.getElementById('categoria').value,
         Nombre: document.getElementById('nombre').value.trim(),
         Descripcion: document.getElementById('descripcion').value.trim(),
-        Precio: Number(document.getElementById('precio').value),
-        Stock: Number(document.getElementById('stock').value)
+        Precio: Number(document.getElementById('precio').value)
     };
+
     // Validaciones básicas.
+    if (!editando) {
+        producto.Stock = Number(document.getElementById('stock').value);
+    }
     if (
         !producto.Categoria ||
         !producto.Nombre ||
         !producto.Descripcion ||
         !Number.isFinite(producto.Precio) ||
         producto.Precio <= 0 ||
-        !Number.isInteger(producto.Stock) ||
-        producto.Stock < 0
+        (!editando && (
+            !Number.isInteger(producto.Stock) ||
+            producto.Stock < 0
+        ))
     ) {
         mostrarAviso('Verifica los datos ingresados. El precio debe ser mayor a cero y el stock un número entero no negativo.', 'error');
         return;
     }
-
     try {
         botonGuardar.disabled = true;
-        botonGuardar.textContent = 'Registrando...';
+        botonGuardar.textContent = editando? 'Actualizando...': 'Registrando...';
         aviso.hidden = true;
 
-        // Enviar los datos al Backend.
-        const respuesta = await Api.post('/productos', producto);
-        mostrarAviso(respuesta.mensaje || 'Producto registrado correctamente.', 'ok');
-
+        // Registrar o actualizar el producto y Enviar los datos al Backend.
+        let respuesta;
+        if (editando) {
+            respuesta = await Api.put(
+                `/productos/${campoId.value}`,
+                producto
+            );
+        } else {
+            respuesta = await Api.post('/productos', producto);
+        }
+        mostrarAviso(respuesta.mensaje || (editando? 'Producto actualizado correctamente.': 'Producto registrado correctamente.'),  'ok'
+);
         // Limpiar el formulario.
-        formularioProducto.reset();
+        formularioProducto.reset(); 
+        campoId.value = '';
+        tituloFormulario.textContent = 'Registrar producto';
+        botonGuardar.textContent = 'Registrar producto';
+        botonCancelar.hidden = true;
         // Mostrar nuevamente todos los productos.
         filtroCategoria.value = '';
         await cargarProductos();
@@ -156,5 +181,48 @@ formularioProducto.addEventListener('submit', async (e) => {
     }
 });
 
+// Cargar los datos del producto en el formulario.
+function prepararEdicion(producto) {
+    campoId.value = producto.ID_Producto;
+    document.getElementById('categoria').value = producto.Categoria;
+    document.getElementById('nombre').value = producto.Nombre;
+    document.getElementById('descripcion').value = producto.Descripcion || '';
+    document.getElementById('precio').value = producto.Precio;
+    tituloFormulario.textContent = 'Editar producto';
+    botonGuardar.textContent = 'Guardar cambios';
+    botonCancelar.hidden = false;
+    formularioProducto.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+}
+
+// Detectar los clics en los botones de la tabla.
+tablaProductos.addEventListener('click', async (e) => {
+    const boton = e.target.closest('.btn-editar');
+    if (!boton) return;
+
+    const id = boton.dataset.id;
+    try {
+        const datos = await Api.get(`/productos/${id}`);
+        prepararEdicion(datos.producto);
+    } catch (error) {
+        mostrarAviso(error.message, 'error');
+    }
+});
+
+
+
+// Cancelar la edición de un producto.
+botonCancelar.addEventListener('click', () => {
+    formularioProducto.reset();
+
+    campoId.value = '';
+    tituloFormulario.textContent = 'Registrar producto';
+    botonGuardar.textContent = 'Registrar producto';
+    botonCancelar.hidden = true;
+
+    aviso.hidden = true;
+});
 // Cargar productos al entrar.
 cargarProductos();
