@@ -15,8 +15,13 @@ const Auth = {
   },
   // Llamar al inicio de cada página interna.
   proteger() {
-    if (!this.esAdmin()) window.location.replace('index.html');
-  },
+  const usuario = this.usuario();
+      if (!usuario || usuario.Rol !== 'Administrador') {
+          window.location.replace('index.html');
+          return null;
+      }
+  return usuario;
+},  
   cerrarSesion() {
     sessionStorage.removeItem(CLAVE_SESION);
     window.location.replace('index.html');

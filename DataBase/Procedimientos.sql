@@ -585,6 +585,3 @@ SELECT
     modify_date AS Ultima_Modificacion
 FROM sys.procedures
 ORDER BY name;
-
-
-

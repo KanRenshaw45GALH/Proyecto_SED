@@ -29,9 +29,14 @@
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
   <script>
-    Auth.proteger();
-    document.getElementById('saludo').textContent = 'Bienvenido, ' + Auth.usuario().Nombre;
-    document.getElementById('btn-salir').addEventListener('click', () => Auth.cerrarSesion());
+  const usuario = Auth.proteger();
+  if (usuario) {
+    document.getElementById('saludo').textContent =
+      'Bienvenido, ' + usuario.Nombre;
+  }
+  document.getElementById('btn-salir').addEventListener('click', () => {
+    Auth.cerrarSesion();
+  });
   </script>
 </body>
 </html>

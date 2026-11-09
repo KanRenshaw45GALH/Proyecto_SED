@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 require('dotenv').config();
 
 const { poolPromise } = require('./config/database');
@@ -11,6 +12,7 @@ app.use(express.json());
 app.use('/api/productos', productosRoutes);
 app.use('/api/usuarios', usuariosRoutes);
 app.use('/api/ventas', ventasRoutes);
+app.use(express.static(path.join(__dirname, '..', 'Frontend')));
 
 // Verificar funcionamiento del servidor.
 app.get('/api/health', (req, res) => {

@@ -71,3 +71,8 @@ EXEC sp_ConfirmarPago
 SELECT * FROM Ventas;
 SELECT * FROM Detalle_Venta;
 SELECT * FROM Productos;
+
+
+SELECT *
+FROM Productos
+WHERE Nombre = 'Mesa de Electrica redonda DELUXE';
