@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios | MueblExpress</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header id="navbar"></header>
+
+    <main class="usuarios-admin">
+        <section class="usuarios-encabezado">
+            <div>
+                <span class="usuarios-etiqueta">ADMINISTRACIÓN</span>
+                <h1>Gestión de usuarios</h1>
+                <p>Consulta los usuarios registrados en MueblExpress.</p>
+            </div>
+
+            <button id="btn-actualizar-usuarios" type="button">
+                ↻ Actualizar lista
+            </button>
+        </section>
+
+        <section class="usuarios-resumen">
+            <article class="usuario-indicador">
+                <span>Total de usuarios</span>
+                <strong id="total-usuarios">0</strong>
+            </article>
+
+            <article class="usuario-indicador">
+                <span>Compradores</span>
+                <strong id="total-compradores">0</strong>
+            </article>
+
+            <article class="usuario-indicador">
+                <span>Vendedores</span>
+                <strong id="total-vendedores">0</strong>
+            </article>
+
+            <article class="usuario-indicador">
+                <span>Administradores</span>
+                <strong id="total-administradores">0</strong>
+            </article>
+        </section>
+
+        <section class="usuarios-tabla-contenedor">
+            <div class="usuarios-tabla-encabezado">
+                <h2>Usuarios registrados</h2>
+
+                <input
+                    type="search"
+                    id="buscar-usuario"
+                    placeholder="Buscar por nombre, correo o rol..."
+                >
+            </div>
+
+            <div id="estado-usuarios" class="usuarios-estado">
+                Cargando usuarios...
+            </div>
+
+            <div class="tabla-desplazable">
+                <table class="tabla-usuarios">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre completo</th>
+                            <th>Correo electrónico</th>
+                            <th>Teléfono</th>
+                            <th>Rol</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla-usuarios-body">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/Navbar.js"></script>
+    <script src="js/usuarios.js"></script>
+
+</body>
+</html>
