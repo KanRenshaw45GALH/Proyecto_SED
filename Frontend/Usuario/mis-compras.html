@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis compras | MueblExpress</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/mis-compras.css">
+</head>
+<body>
+
+    <header id="navbar"></header>
+
+    <main class="compras-contenedor">
+
+        <section class="compras-encabezado">
+            <span class="compras-etiqueta">MI CUENTA</span>
+            <h1>Mis compras</h1>
+            <p>Consulta tu historial de compras y accede a tus facturas.</p>
+        </section>
+
+        <section class="compras-resumen">
+            <div>
+                <span>Total de compras</span>
+                <strong id="total-compras">0</strong>
+            </div>
+
+            <div>
+                <span>Compras confirmadas</span>
+                <strong id="compras-confirmadas">0</strong>
+            </div>
+
+            <div>
+                <span>Total invertido</span>
+                <strong id="total-invertido">$0.00</strong>
+            </div>
+        </section>
+
+        <section class="compras-listado">
+            <div class="compras-listado-encabezado">
+                <h2>Historial de compras</h2>
+                <span id="compras-contador">0 registros</span>
+            </div>
+
+            <div id="compras-contenido">
+                <div class="compras-cargando">
+                    Cargando tus compras...
+                </div>
+            </div>
+        </section>
+
+        <p id="compras-mensaje" class="compras-mensaje" role="status"></p>
+
+        <a href="index.html" class="compras-volver">
+            Volver a la tienda
+        </a>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/Navbar.js"></script>
+    <script src="js/mis-compras.js"></script>
+
+</body>
+</html>
