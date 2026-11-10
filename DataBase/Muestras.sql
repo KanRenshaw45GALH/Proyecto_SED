@@ -1,104 +1,35 @@
 USE MueblExpress;
 
-EXEC sp_RegistrarUsuario
-    @Nombre = 'Pedro',
-    @Apellido = 'Lopez',
-    @Fecha_nacimiento = '2000-05-15',
-    @Telefono = '70000000',
-    @Email = 'pedro@prueba.com',
-    @Password = 'HASH_DE_PRUEBA_004';
-SELECT * FROM Usuarios;
-
-
-EXEC sp_RegistrarProducto
-    @Categoria = 'Comedor',
-    @Nombre = 'Mesa de vidrio',
-    @Descripcion = 'Mesa moderna de vidrio para comedor',
-    @Precio = 220.00,
-    @Stock = 8;
-EXEC sp_ListarProductos;
-SELECT ID_Producto, Nombre, Stock
-FROM Productos
-WHERE Nombre = 'Mesa de vidrio';
-
-
-EXEC sp_ActualizarStock
-    @ID_Producto = 13,
-    @NuevoStock = 15;
-
-
--- Todos los productos activos
-EXEC sp_ListarProductos;
--- Productos de Comedor
-EXEC sp_ListarProductos
-    @Categoria = 'Comedor';
--- Productos de Dormitorio
-EXEC sp_ListarProductos
-    @Categoria = 'Dormitorio';
-
-
-EXEC sp_ConsultarFactura
-    @Factura_Codigo = 1;
-SELECT
-    ID_Venta,
-    Factura_Codigo,
-    Estado_Pago,
-    Metodo_Pago
-FROM Ventas
-WHERE Estado_Pago = 'Pendiente';    
-
-
--- Crear una venta pendiente
-INSERT INTO Ventas
-    (ID_Usuario, Monto_Total, Estado_Pago, Metodo_Pago)
+INSERT INTO Productos
+(
+    ID_Producto,
+    Categoria,
+    Nombre,
+    Descripcion,
+    Precio,
+    Stock,
+    Estado,
+    Imagen
+)
 VALUES
-    (1, 0, 'Pendiente', NULL);
-DECLARE @ID_VentaNueva INT = SCOPE_IDENTITY();
+(1, 'Comedor', 'Mesa de madera actualizada', 'Mesa de madera para comedor', 185.00, 20, 0, NULL),
+(2, 'Comedor', 'Sillas de comedor', 'Silla de madera con respaldo', 35.00, 23, 1, NULL),
+(3, 'Comedor', 'Vajilla completa', 'Juego de vajilla para seis personas', 45.00, 14, 1, NULL),
+(4, 'Sala', 'Sillon reclinable', 'Sillon individual para sala', 150.00, 8, 1, NULL),
+(5, 'Sala', 'Mueble para TV', 'Mueble de madera para television', 120.00, 12, 1, NULL),
+(6, 'Sala', 'Centro de mesa', 'Decoracion para mesa de sala', 25.00, 20, 1, NULL),
+(7, 'Dormitorio', 'Cama matrimonial', 'Cama de madera matrimonial', 250.00, 5, 1, NULL),
+(8, 'Dormitorio', 'Mesa de noche', 'Mesa de noche con gaveta', 65.00, 10, 1, NULL),
+(9, 'Dormitorio', 'Ventilador', 'Ventilador electrico de tres velocidades', 40.00, 18, 1, NULL),
+(10, 'Patio', 'Hamaca', 'Hamaca de tela resistente', 30.00, 20, 1, NULL),
+(11, 'Patio', 'Mesa exterior', 'Mesa para jardin y exteriores', 95.00, 7, 1, NULL),
+(12, 'Patio', 'Piscina inflable', 'Piscina inflable familiar', 85.00, 9, 1, NULL),
+(13, 'Sala', 'Sillon moderno', 'Sillon de prueba', 152.00, 10, 1, NULL),
+(14, 'Sala', 'Sillon de prueba', 'Sillon moderno para sala', 185.50, 12, 1, NULL),
+(15, 'Comedor', 'Mesa de Electrica redonda DELUXE', 'Una mesa de la empresa GaMaTECH, con bocinas y un...', 400.00, 1, 1, NULL),
+(16, 'Patio', 'Piscina verde inflable', 'Una piscina mediana con color verde', 34.00, 3, 0, NULL),
+(17, 'Patio', 'Piscina Verde', 'Piscina verde', 34.00, 2, 1, NULL);
+GO
 
--- Agregar productos a la venta
-INSERT INTO Detalle_Venta
-    (ID_Venta, ID_Producto, Cantidad, Precio_Unitario)
-VALUES
-    (@ID_VentaNueva, 2, 2, 35.00),
-    (@ID_VentaNueva, 3, 1, 45.00);
-SELECT
-    @ID_VentaNueva AS ID_Venta_Creada;
-
-EXEC sp_ConfirmarPago
-    @ID_Venta = 2,
-    @Metodo_Pago = 'Tarjeta';
-
-SELECT * FROM Ventas;
-SELECT * FROM Detalle_Venta;
 SELECT * FROM Productos;
 
-
-SELECT *
-FROM Productos
-WHERE Nombre = 'Mesa de Electrica redonda DELUXE';
-
-
-
-
-USE MueblExpress;
-GO
-
-UPDATE Usuarios
-SET Password = '$2b$12$kYUQNQ9SSuu8rqHpmcUSYu.cpPfTMszuIytp.SVS3cqQh1cw/5LBy'
-WHERE ID_Usuario = 2
-  AND Email = 'maria@gmail.com'
-  AND Rol = 'Vendedor';
-GO
-
-USE MueblExpress;
-GO
-
-SELECT
-    ID_Usuario,
-    Nombre,
-    Apellido,
-    Email,
-    Rol,
-    Estado
-FROM Usuarios
-WHERE Rol = 'Vendedor';
