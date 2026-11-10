@@ -609,6 +609,41 @@ BEGIN
 END;
 GO
 
+
+CREATE OR ALTER PROCEDURE sp_ConsultarFacturaUsuario
+    @Factura_Codigo INT,
+    @ID_Usuario INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        V.Factura_Codigo,
+        V.Fecha_Compra,
+        U.Nombre AS Comprador,
+        U.Apellido,
+        U.Email,
+        P.Nombre AS Producto,
+        P.Categoria,
+        D.Cantidad,
+        D.Precio_Unitario,
+        D.Subtotal,
+        V.Monto_Total,
+        V.Metodo_Pago,
+        V.Estado_Pago
+    FROM Ventas V
+    INNER JOIN Usuarios U
+        ON V.ID_Usuario = U.ID_Usuario
+    INNER JOIN Detalle_Venta D
+        ON V.ID_Venta = D.ID_Venta
+    INNER JOIN Productos P
+        ON D.ID_Producto = P.ID_Producto
+    WHERE V.Factura_Codigo = @Factura_Codigo
+      AND V.ID_Usuario = @ID_Usuario;
+END;
+GO
+
+
 /**Verificando los Procedimientos**/
 SELECT
     name AS Procedimiento,

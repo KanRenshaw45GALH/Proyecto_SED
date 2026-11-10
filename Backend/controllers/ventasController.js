@@ -1,4 +1,3 @@
-
 const { poolPromise, sql } = require('../config/database');
 
 // Crear venta con sus productos
@@ -69,7 +68,7 @@ const confirmarPago = async(req, res) => {
     }
 };
 
-// Consultar factura por código
+// Consultar factura por código (consulta general existente)
 const consultarFactura = async(req, res) => {
     try {
         const pool = await poolPromise;
@@ -99,6 +98,63 @@ const consultarFactura = async(req, res) => {
     }
 };
 
+// Consultar factura del comprador autenticado
+const consultarMiFactura = async(req, res) => {
+    try {
+        // Comprobar sesión
+        if (!req.session || !req.session.usuario) {
+            return res.status(401).json({
+                mensaje: 'Debes iniciar sesión para consultar tus facturas.'
+            });
+        }
+
+        // Comprobar rol
+        if (req.session.usuario.Rol !== 'Comprador') {
+            return res.status(403).json({
+                mensaje: 'No tienes permiso para consultar esta factura.'
+            });
+        }
+
+        const { codigo } = req.params;
+        const codigoFactura = Number(codigo);
+
+        // Validar código
+        if (!Number.isInteger(codigoFactura) || codigoFactura <= 0) {
+            return res.status(400).json({
+                mensaje: 'El código de factura no es válido.'
+            });
+        }
+
+        const pool = await poolPromise;
+
+        // Obtener ID del comprador desde la sesión
+        const idUsuario = req.session.usuario.ID_Usuario;
+
+        const resultado = await pool.request()
+            .input('Factura_Codigo', sql.Int, codigoFactura)
+            .input('ID_Usuario', sql.Int, idUsuario)
+            .execute('sp_ConsultarFacturaUsuario');
+
+        if (resultado.recordset.length === 0) {
+            return res.status(404).json({
+                mensaje: 'La factura no existe o no pertenece a tu cuenta.'
+            });
+        }
+
+        res.status(200).json({
+            mensaje: 'Factura obtenida exitosamente',
+            factura: resultado.recordset
+        });
+
+    } catch(error) {
+        console.error('Error al consultar la factura del comprador:', error);
+
+        res.status(500).json({
+            mensaje: 'No se pudo obtener la factura.'
+        });
+    }
+};
+
 // Listar todas las ventas
 const listarVentas = async(req, res) => {
     try {
@@ -124,14 +180,12 @@ const listarVentas = async(req, res) => {
 // Listar compras del usuario que inició sesión
 const listarMisCompras = async(req, res) => {
     try {
-        // Comprobar que exista una sesión activa
         if (!req.session || !req.session.usuario) {
             return res.status(401).json({
                 mensaje: 'Debes iniciar sesión para consultar tus compras.'
             });
         }
 
-        // Comprobar que sea un comprador
         if (req.session.usuario.Rol !== 'Comprador') {
             return res.status(403).json({
                 mensaje: 'No tienes permiso para consultar esta sección.'
@@ -139,8 +193,6 @@ const listarMisCompras = async(req, res) => {
         }
 
         const pool = await poolPromise;
-
-        // Obtener el ID directamente desde la sesión
         const idUsuario = req.session.usuario.ID_Usuario;
 
         const resultado = await pool.request()
@@ -166,6 +218,7 @@ module.exports = {
     crearVenta,
     confirmarPago,
     consultarFactura,
+    consultarMiFactura,
     listarVentas,
     listarMisCompras
 };

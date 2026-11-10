@@ -102,3 +102,27 @@ SELECT
     Rol
 FROM Usuarios
 ORDER BY ID_Usuario;
+
+
+
+DECLARE @ID_Usuario INT = 6;
+EXEC sp_CrearVenta
+    @ID_Usuario = @ID_Usuario;
+
+EXEC sp_AgregarDetalleVenta
+    @ID_Venta = 2,       
+    @ID_Producto = 12,    
+    @Cantidad = 2;
+
+EXEC sp_ConfirmarPago
+    @ID_Venta = 2,
+    @Metodo_Pago = 'Tarjeta';
+
+SELECT * FROM Ventas
+WHERE ID_Venta = 2;
+SELECT * FROM Detalle_Venta
+WHERE ID_Venta = 2;
+
+EXEC sp_ConsultarFacturaUsuario
+    @Factura_Codigo = 2,
+    @ID_Usuario = 6;
