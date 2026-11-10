@@ -8,24 +8,29 @@ CREATE OR ALTER PROCEDURE sp_RegistrarProducto
     @Nombre VARCHAR(70),
     @Descripcion VARCHAR(200),
     @Precio DECIMAL(8,2),
-    @Stock INT
+    @Stock INT,
+    @Imagen VARCHAR(255) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
+
     INSERT INTO Productos(
         Categoria,
         Nombre,
         Descripcion,
         Precio,
-        Stock
+        Stock,
+        Imagen
     )
     VALUES(
         @Categoria,
         @Nombre,
         @Descripcion,
         @Precio,
-        @Stock
+        @Stock,
+        @Imagen
     );
+
     SELECT SCOPE_IDENTITY() AS ID_Producto;
 END;
 GO
@@ -80,7 +85,8 @@ BEGIN
         Descripcion,
         Precio,
         Stock,
-        Estado
+        Estado,
+        Imagen
     FROM Productos
     WHERE ID_Producto = @ID_Producto
       AND Estado = 1;
@@ -94,7 +100,8 @@ CREATE OR ALTER PROCEDURE sp_EditarProducto
     @Categoria VARCHAR(15),
     @Nombre VARCHAR(70),
     @Descripcion VARCHAR(200),
-    @Precio DECIMAL(8,2)
+    @Precio DECIMAL(8,2),
+    @Imagen VARCHAR(255) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -114,7 +121,8 @@ BEGIN
         Categoria = @Categoria,
         Nombre = @Nombre,
         Descripcion = @Descripcion,
-        Precio = @Precio
+        Precio = @Precio,
+        Imagen = @Imagen
     WHERE ID_Producto = @ID_Producto
       AND Estado = 1;
 
@@ -125,7 +133,8 @@ BEGIN
         Descripcion,
         Precio,
         Stock,
-        Estado
+        Estado,
+        Imagen
     FROM Productos
     WHERE ID_Producto = @ID_Producto;
 END;
@@ -210,6 +219,7 @@ CREATE OR ALTER PROCEDURE sp_ListarProductos
 AS
 BEGIN
     SET NOCOUNT ON;
+
     SELECT
         ID_Producto,
         Categoria,
@@ -217,13 +227,14 @@ BEGIN
         Descripcion,
         Precio,
         Stock,
-        Estado
+        Estado,
+        Imagen
     FROM Productos
     WHERE Estado = 1
-    AND (
-        @Categoria IS NULL
-        OR Categoria = @Categoria
-    )
+      AND (
+          @Categoria IS NULL
+          OR Categoria = @Categoria
+      )
     ORDER BY Categoria, Nombre;
 END;
 GO
@@ -585,3 +596,18 @@ SELECT
     modify_date AS Ultima_Modificacion
 FROM sys.procedures
 ORDER BY name;
+
+
+USE MueblExpress;
+GO
+
+SELECT
+    name AS Procedimiento,
+    modify_date AS UltimaModificacion
+FROM sys.procedures
+WHERE name IN (
+    'sp_RegistrarProducto',
+    'sp_ConsultarProducto',
+    'sp_EditarProducto',
+    'sp_ListarProductos'
+);

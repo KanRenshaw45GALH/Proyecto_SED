@@ -19,6 +19,7 @@ CREATE TABLE Productos(
 	Categoria VARCHAR(15) NOT NULL CHECK(Categoria IN ('Comedor', 'Sala', 'Dormitorio', 'Patio')),
 	Nombre VARCHAR(70) NOT NULL,
 	Descripcion VARCHAR(200),
+	Imagen VARCHAR(255) NULL,
 	Precio DECIMAL(8,2) NOT NULL CHECK(Precio >= 0),
 	Stock INT NOT NULL DEFAULT 0 CHECK(Stock >= 0),
 	Estado BIT NOT NULL DEFAULT 1

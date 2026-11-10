@@ -76,3 +76,29 @@ SELECT * FROM Productos;
 SELECT *
 FROM Productos
 WHERE Nombre = 'Mesa de Electrica redonda DELUXE';
+
+
+
+
+USE MueblExpress;
+GO
+
+UPDATE Usuarios
+SET Password = '$2b$12$kYUQNQ9SSuu8rqHpmcUSYu.cpPfTMszuIytp.SVS3cqQh1cw/5LBy'
+WHERE ID_Usuario = 2
+  AND Email = 'maria@gmail.com'
+  AND Rol = 'Vendedor';
+GO
+
+USE MueblExpress;
+GO
+
+SELECT
+    ID_Usuario,
+    Nombre,
+    Apellido,
+    Email,
+    Rol,
+    Estado
+FROM Usuarios
+WHERE Rol = 'Vendedor';
