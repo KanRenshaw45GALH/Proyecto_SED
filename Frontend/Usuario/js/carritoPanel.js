@@ -50,9 +50,26 @@ const CarritoPanel = (function () {
   overlay.addEventListener('click', cerrar);
   document.getElementById('cerrar-carrito').addEventListener('click', cerrar);
   btnVaciar.addEventListener('click', () => Carrito.vaciar());
-  btnFinalizar.addEventListener('click', () => { msg.textContent = 'La compra en línea estará disponible pronto.'; });
-  document.addEventListener('carrito:cambio', () => { if (panel.classList.contains('abierto')) render(); });
+  btnFinalizar.addEventListener('click', async () => {
+      try {
+            msg.textContent = '';
+            // Comprobar que exista una sesión activa
+            await Api.get('/usuarios/sesion');
+            // Comprobar que el carrito tenga productos
+                if (Carrito.lista().length === 0) {
+                      msg.textContent = 'Tu carrito está vacío.';
+                    return;
+                }
+                // Cerrar el carrito lateral
+                cerrar();
+                // Redirigir a la pantalla de pago
+                window.location.href = 'checkout.html';
+          } catch (error) {
+            msg.textContent = 'Debes iniciar sesión para realizar una compra.';
+          }
+});
 
+  document.addEventListener('carrito:cambio', () => { if (panel.classList.contains('abierto')) render(); });
   lista.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;

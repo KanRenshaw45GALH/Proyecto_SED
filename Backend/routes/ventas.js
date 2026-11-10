@@ -4,6 +4,7 @@ const router = express.Router();
 const {
     crearVenta,
     confirmarPago,
+    procesarCheckout,
     consultarFactura,
     consultarMiFactura,
     listarVentas,
@@ -14,6 +15,8 @@ const {
 router.post('/', crearVenta);
 // POST /api/ventas/confirmar
 router.post('/confirmar', confirmarPago);
+// POST /api/ventas/checkout
+router.post('/checkout', procesarCheckout);
 // GET /api/ventas/mis-compras
 router.get('/mis-compras', listarMisCompras);
 // GET /api/ventas/mi-factura/:codigo
