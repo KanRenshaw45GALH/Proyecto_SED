@@ -11,8 +11,37 @@
 
   <main class="contenedor">
     <h1 class="titulo">Nuestros muebles</h1>
+    <div class="pills" role="group" aria-label="Filtrar por categoría">
+      <button class="pill" type="button" data-cat="">Todas</button>
+      <button class="pill" type="button" data-cat="Sala">Sala</button>
+      <button class="pill" type="button" data-cat="Comedor">Comedor</button>
+      <button class="pill" type="button" data-cat="Dormitorio">Dormitorio</button>
+      <button class="pill" type="button" data-cat="Patio">Patio</button>
+    </div>
+    <p id="estado" class="estado" role="status"></p>
+    <section id="grid" class="grid-productos" aria-live="polite"></section>
   </main>
 
+  <div id="overlay-carrito" class="overlay"></div>
+  <aside id="panel-carrito" class="panel-carrito" aria-hidden="true" aria-label="Carrito de compras">
+    <header class="panel-cab">
+      <h2>Tu carrito</h2>
+      <button id="cerrar-carrito" class="icono" type="button" aria-label="Cerrar carrito">✕</button>
+    </header>
+    <div id="carrito-lista" class="carrito-lista"></div>
+    <footer class="panel-pie">
+      <div class="total"><span>Total</span><strong id="carrito-total">$0.00</strong></div>
+      <p id="carrito-msg" class="estado" role="status"></p>
+      <button id="btn-finalizar" class="btn btn-oro" type="button">Finalizar compra</button>
+      <button id="btn-vaciar" class="btn-link" type="button">Vaciar carrito</button>
+    </footer>
+  </aside>
+
+<script src="js/api.js"></script>
   <script src="js/navbar.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/carritoPanel.js"></script>
+<script src="js/productos.js"></script>
+<script src="js/mejoras.js"></script>
 </body>
 </html>
