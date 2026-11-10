@@ -128,9 +128,6 @@ EXEC sp_ConsultarFacturaUsuario
     @ID_Usuario = 6;
 
 
-USE MueblExpress;
-GO
-
 SELECT
     ID_Usuario,
     Nombre,
