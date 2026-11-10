@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,12 +7,19 @@
   <title>Inventario y Productos — MueblExpress Vendedor</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
+
   <header class="topbar">
-    <a class="logo" href="dashboard.html">MueblExpress <small>Panel de Vendedor</small></a>
+    <a class="logo" href="dashboard.html">
+      MueblExpress <small>Panel de Vendedor</small>
+    </a>
+
     <div class="topbar-der">
       <span class="usuario-info" id="info-vendedor">Vendedor</span>
-      <button type="button" id="btn-salir" class="btn btn-secundario">Cerrar sesión</button>
+      <button type="button" id="btn-salir" class="btn btn-secundario">
+        Cerrar sesión
+      </button>
     </div>
   </header>
 
@@ -27,15 +35,20 @@
   </section>
 
   <main class="pagina">
+
     <div class="cabecera-pagina">
-      <button type="button" id="btn-nuevo-producto" class="btn">+ Registrar Mueble</button>
+      <button type="button" id="btn-nuevo-producto" class="btn">
+        + Registrar Mueble
+      </button>
     </div>
 
     <div id="aviso-productos" class="aviso" role="status" hidden></div>
 
     <section class="barra-acciones" aria-label="Filtros de productos">
+
       <div class="filtros">
         <label for="filtro-categoria">Categoría:</label>
+
         <select id="filtro-categoria">
           <option value="">Todas las categorías</option>
           <option value="Comedor">Comedor</option>
@@ -44,41 +57,89 @@
           <option value="Patio">Patio</option>
         </select>
 
-        <input type="search" id="filtro-busqueda" placeholder="Buscar por nombre o descripción...">
+        <input
+          type="search"
+          id="filtro-busqueda"
+          placeholder="Buscar por nombre o descripción..."
+        >
       </div>
-      <button type="button" id="btn-recargar-productos" class="btn btn-secundario btn-pequeno">Actualizar lista</button>
+
+      <button
+        type="button"
+        id="btn-recargar-productos"
+        class="btn btn-secundario btn-pequeno"
+      >
+        Actualizar lista
+      </button>
+
     </section>
 
+    <!-- Tabla de productos -->
     <div class="tabla-contenedor">
       <table>
+
         <thead>
           <tr>
-            <th>ID</th><th>Categoría</th><th>Nombre</th><th>Descripción</th><th>Precio</th><th>Stock</th><th>Acciones</th>
+            <th>ID</th>
+            <th>Imagen</th>
+            <th>Categoría</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
           </tr>
         </thead>
+
         <tbody id="tabla-productos">
-          <tr><td colspan="7">Cargando productos...</td></tr>
+          <tr>
+            <td colspan="8">Cargando productos...</td>
+          </tr>
         </tbody>
+
       </table>
     </div>
+
   </main>
 
-  <footer class="footer">MueblExpress © 2026 · Panel de vendedor</footer>
+  <footer class="footer">
+    MueblExpress © 2026 · Panel de vendedor
+  </footer>
+
 
   <!-- Modal Crear / Editar Producto -->
-  <div id="modal-producto" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-producto" hidden>
+  <div
+    id="modal-producto"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-modal-producto"
+    hidden
+  >
+
     <div class="modal-caja">
+
       <div class="modal-cabecera">
         <h2 id="titulo-modal-producto">Registrar Mueble</h2>
-        <button type="button" id="btn-cerrar-modal-producto" class="btn btn-secundario btn-pequeno">Cerrar</button>
+
+        <button
+          type="button"
+          id="btn-cerrar-modal-producto"
+          class="btn btn-secundario btn-pequeno"
+        >
+          Cerrar
+        </button>
       </div>
 
       <form id="form-producto" novalidate>
+
         <input type="hidden" id="prod-id">
 
         <div class="fila-campos">
+
           <div class="campo">
             <label for="prod-categoria">Categoría</label>
+
             <select id="prod-categoria" required>
               <option value="Comedor">Comedor</option>
               <option value="Sala">Sala</option>
@@ -89,60 +150,194 @@
 
           <div class="campo">
             <label for="prod-precio">Precio ($ USD)</label>
-            <input type="number" id="prod-precio" min="0" step="0.01" placeholder="0.00" required>
+
+            <input
+              type="number"
+              id="prod-precio"
+              min="0"
+              step="0.01"
+              placeholder="0.00"
+              required
+            >
           </div>
+
         </div>
 
         <div class="campo">
           <label for="prod-nombre">Nombre del mueble</label>
-          <input type="text" id="prod-nombre" maxlength="70" placeholder="Ej. Mesa de comedor rústica" required>
+
+          <input
+            type="text"
+            id="prod-nombre"
+            maxlength="70"
+            placeholder="Ej. Mesa de comedor rústica"
+            required
+          >
         </div>
 
         <div class="campo">
           <label for="prod-descripcion">Descripción</label>
-          <textarea id="prod-descripcion" rows="3" maxlength="200" placeholder="Materiales, dimensiones o detalles principales"></textarea>
+
+          <textarea
+            id="prod-descripcion"
+            rows="3"
+            maxlength="200"
+            placeholder="Materiales, dimensiones o detalles principales"
+          ></textarea>
         </div>
+
+
+        <!-- NUEVO: Fotografía del producto -->
+        <div class="campo campo-imagen">
+
+          <label for="prod-imagen">
+            Fotografía del producto
+          </label>
+
+          <input
+            type="file"
+            id="prod-imagen"
+            name="Imagen"
+            accept="image/jpeg, image/png, image/webp"
+          >
+
+          <small>
+            Formatos permitidos: JPG, PNG y WEBP. Máximo 5 MB.
+            Si editas un producto y no seleccionas otra fotografía,
+            se conservará la imagen actual.
+          </small>
+
+          <!-- Vista previa de la fotografía -->
+          <div
+            id="contenedor-vista-previa"
+            class="vista-previa"
+            hidden
+          >
+
+            <img
+              id="vista-previa"
+              src=""
+              alt="Vista previa del producto"
+            >
+
+            <p id="texto-vista-previa">
+              Fotografía del producto
+            </p>
+
+          </div>
+
+        </div>
+
 
         <div class="campo" id="grupo-stock-inicial">
           <label for="prod-stock">Stock inicial</label>
-          <input type="number" id="prod-stock" min="0" step="1" value="0" required>
+
+          <input
+            type="number"
+            id="prod-stock"
+            min="0"
+            step="1"
+            value="0"
+            required
+          >
         </div>
 
         <div class="modal-pie">
-          <button type="button" id="btn-cancelar-producto" class="btn btn-secundario">Cancelar</button>
-          <button type="submit" id="btn-guardar-producto" class="btn">Guardar</button>
+
+          <button
+            type="button"
+            id="btn-cancelar-producto"
+            class="btn btn-secundario"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            id="btn-guardar-producto"
+            class="btn"
+          >
+            Guardar
+          </button>
+
         </div>
+
       </form>
+
     </div>
+
   </div>
 
+
   <!-- Modal Ajustar Stock -->
-  <div id="modal-stock" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-stock" hidden>
+  <div
+    id="modal-stock"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-modal-stock"
+    hidden
+  >
+
     <div class="modal-caja">
+
       <div class="modal-cabecera">
         <h2 id="titulo-modal-stock">Actualizar Existencias</h2>
-        <button type="button" id="btn-cerrar-modal-stock" class="btn btn-secundario btn-pequeno">Cerrar</button>
+
+        <button
+          type="button"
+          id="btn-cerrar-modal-stock"
+          class="btn btn-secundario btn-pequeno"
+        >
+          Cerrar
+        </button>
       </div>
 
       <form id="form-stock" novalidate>
+
         <input type="hidden" id="stock-id-producto">
+
         <p id="stock-nombre-producto" style="font-weight:600; margin-top:0;"></p>
 
         <div class="campo">
           <label for="stock-nuevo">Nueva cantidad en inventario</label>
-          <input type="number" id="stock-nuevo" min="0" step="1" required>
+
+          <input
+            type="number"
+            id="stock-nuevo"
+            min="0"
+            step="1"
+            required
+          >
         </div>
 
         <div class="modal-pie">
-          <button type="button" id="btn-cancelar-stock" class="btn btn-secundario">Cancelar</button>
-          <button type="submit" class="btn btn-roble">Actualizar Stock</button>
+
+          <button
+            type="button"
+            id="btn-cancelar-stock"
+            class="btn btn-secundario"
+          >
+            Cancelar
+          </button>
+
+          <button type="submit" class="btn btn-roble">
+            Actualizar Stock
+          </button>
+
         </div>
+
       </form>
+
     </div>
+
   </div>
 
+
+  <!-- Archivos JavaScript -->
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/productos.js"></script>
+
 </body>
 </html>

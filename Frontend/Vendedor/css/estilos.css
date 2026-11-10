@@ -137,3 +137,86 @@ tbody tr:hover { background: #fdf6df; }
   .modal { position: static; background: transparent; padding: 0; }
   .modal-caja { box-shadow: none; border: 0; max-width: 100%; }
 }
+
+
+/* ==========================================
+   FOTOGRAFÍAS DEL INVENTARIO
+========================================== */
+
+/* Contenedor del campo de imagen */
+.campo-imagen {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Descripción de formatos permitidos */
+.campo-imagen small {
+    color: var(--tinta-suave, #777);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Contenedor de vista previa */
+.vista-previa {
+    margin-top: 10px;
+    padding: 15px;
+    border: 1px dashed var(--teal, #1b7f74);
+    border-radius: 8px;
+    background: #f3f9f7;
+    text-align: center;
+}
+
+/* Fotografía de vista previa */
+.vista-previa img {
+    display: block;
+    width: 180px;
+    height: 140px;
+    max-width: 100%;
+    margin: 0 auto;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid var(--borde, #ddd);
+    border-radius: 6px;
+    padding: 4px;
+}
+
+/* Nombre de la fotografía */
+.vista-previa p {
+    margin: 10px 0 0;
+    color: var(--tinta-suave, #777);
+    font-size: 12px;
+}
+
+
+/* Imagen del producto */
+.imagen-producto-tabla {
+    display: block;
+    width: 75px;
+    height: 65px;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid var(--borde, #ddd);
+    border-radius: 6px;
+    padding: 3px;
+}
+
+/* Texto cuando el producto no tiene imagen */
+.sin-imagen {
+    display: inline-block;
+    color: var(--tinta-suave, #777);
+    font-size: 12px;
+    font-style: italic;
+}
+
+
+@media (max-width: 600px) {
+    .vista-previa img {
+        width: 150px;
+        height: 120px;
+    }
+    .imagen-producto-tabla {
+        width: 60px;
+        height: 55px;
+    }
+}
