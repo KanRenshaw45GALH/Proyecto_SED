@@ -1,13 +1,13 @@
+
 const { poolPromise, sql } = require('../config/database');
 
 // Crear venta con sus productos
 const crearVenta = async(req, res) => {
-    try{
-
+    try {
         const pool = await poolPromise;
         const { id_usuario, productos } = req.body;
 
-        if(!productos || productos.length === 0){
+        if (!productos || productos.length === 0) {
             return res.status(400).json({
                 mensaje: 'La compra debe incluir al menos un producto'
             });
@@ -18,10 +18,10 @@ const crearVenta = async(req, res) => {
             .execute('sp_CrearVenta');
 
         const id_venta = resVenta.recordset[0].Id_Venta;
-        const codigo_factura = resVenta.recordset[0].Factura_Codigo; 
+        const codigo_factura = resVenta.recordset[0].Factura_Codigo;
 
         // Registrar detalles de productos
-        for(const prod of productos){
+        for (const prod of productos) {
             await pool.request()
                 .input('ID_Venta', sql.Int, id_venta)
                 .input('ID_Producto', sql.Int, prod.id_producto)
@@ -35,7 +35,7 @@ const crearVenta = async(req, res) => {
             codigo_factura: codigo_factura
         });
 
-    } catch(error){
+    } catch(error) {
         console.error('Error al procesar la venta:', error);
         res.status(500).json({
             mensaje: 'No se pudo crear la venta',
@@ -44,43 +44,42 @@ const crearVenta = async(req, res) => {
     }
 };
 
-//Confirmar pago de la venta
+// Confirmar pago de la venta
 const confirmarPago = async(req, res) => {
-   try{
-    const pool = await poolPromise;
-    const{id_venta, metodoPago} = req.body;
+    try {
+        const pool = await poolPromise;
+        const { id_venta, metodoPago } = req.body;
 
-    const resultado = await pool.request()
-        .input('ID_Venta', sql.Int, id_venta)
-        .input('Metodo_Pago', sql.VarChar(20), metodoPago)
-        .execute('sp_ConfirmarPago');
+        const resultado = await pool.request()
+            .input('ID_Venta', sql.Int, id_venta)
+            .input('Metodo_Pago', sql.VarChar(20), metodoPago)
+            .execute('sp_ConfirmarPago');
 
         res.status(200).json({
             mensaje: 'Pago confirmado exitosamente',
             venta: resultado.recordset[0]
         });
 
-   } catch(error){
-        console.error('Error al confirmar el pago: ', error);
+    } catch(error) {
+        console.error('Error al confirmar el pago:', error);
         res.status(500).json({
-            mensaje: 'No se pudo procesar el pago', 
+            mensaje: 'No se pudo procesar el pago',
             error: error.message
         });
-   }
-
+    }
 };
 
-//Consultar factura por codigo
+// Consultar factura por código
 const consultarFactura = async(req, res) => {
-    try{
+    try {
         const pool = await poolPromise;
-        const{codigo} = req.params;
+        const { codigo } = req.params;
 
         const resultado = await pool.request()
             .input('Factura_Codigo', sql.Int, codigo)
             .execute('sp_ConsultarFactura');
 
-        if(resultado.recordset.length === 0){
+        if (resultado.recordset.length === 0) {
             return res.status(404).json({
                 mensaje: 'Factura no encontrada'
             });
@@ -91,8 +90,8 @@ const consultarFactura = async(req, res) => {
             factura: resultado.recordset
         });
 
-    } catch(error){
-        console.error('Error al consultar la factura: ', error);
+    } catch(error) {
+        console.error('Error al consultar la factura:', error);
         res.status(500).json({
             mensaje: 'No se pudo obtener la factura',
             error: error.message
@@ -101,7 +100,7 @@ const consultarFactura = async(req, res) => {
 };
 
 // Listar todas las ventas
-const listarVentas = async (req, res) => {
+const listarVentas = async(req, res) => {
     try {
         const pool = await poolPromise;
         const resultado = await pool.request()
@@ -112,7 +111,8 @@ const listarVentas = async (req, res) => {
             cantidad: resultado.recordset.length,
             ventas: resultado.recordset
         });
-    } catch (error) {
+
+    } catch(error) {
         console.error('Error al listar las ventas:', error);
         res.status(500).json({
             mensaje: 'No se pudieron obtener las ventas',
@@ -121,9 +121,51 @@ const listarVentas = async (req, res) => {
     }
 };
 
+// Listar compras del usuario que inició sesión
+const listarMisCompras = async(req, res) => {
+    try {
+        // Comprobar que exista una sesión activa
+        if (!req.session || !req.session.usuario) {
+            return res.status(401).json({
+                mensaje: 'Debes iniciar sesión para consultar tus compras.'
+            });
+        }
+
+        // Comprobar que sea un comprador
+        if (req.session.usuario.Rol !== 'Comprador') {
+            return res.status(403).json({
+                mensaje: 'No tienes permiso para consultar esta sección.'
+            });
+        }
+
+        const pool = await poolPromise;
+
+        // Obtener el ID directamente desde la sesión
+        const idUsuario = req.session.usuario.ID_Usuario;
+
+        const resultado = await pool.request()
+            .input('ID_Usuario', sql.Int, idUsuario)
+            .execute('sp_ListarComprasUsuario');
+
+        res.status(200).json({
+            mensaje: 'Tus compras fueron obtenidas exitosamente',
+            cantidad: resultado.recordset.length,
+            compras: resultado.recordset
+        });
+
+    } catch(error) {
+        console.error('Error al consultar las compras:', error);
+
+        res.status(500).json({
+            mensaje: 'No se pudieron obtener tus compras'
+        });
+    }
+};
+
 module.exports = {
     crearVenta,
     confirmarPago,
     consultarFactura,
-    listarVentas
+    listarVentas,
+    listarMisCompras
 };

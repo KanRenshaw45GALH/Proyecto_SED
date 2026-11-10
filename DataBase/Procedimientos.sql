@@ -589,6 +589,26 @@ BEGIN
 END;
 GO
 
+/**Procedimiento para Listar compras del Usuario**/
+CREATE OR ALTER PROCEDURE sp_ListarComprasUsuario
+    @ID_Usuario INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        V.ID_Venta,
+        V.Factura_Codigo,
+        V.Fecha_Compra,
+        V.Monto_Total,
+        V.Estado_Pago,
+        V.Metodo_Pago
+    FROM Ventas V
+    WHERE V.ID_Usuario = @ID_Usuario
+    ORDER BY V.Fecha_Compra DESC;
+END;
+GO
+
 /**Verificando los Procedimientos**/
 SELECT
     name AS Procedimiento,
@@ -597,17 +617,3 @@ SELECT
 FROM sys.procedures
 ORDER BY name;
 
-
-USE MueblExpress;
-GO
-
-SELECT
-    name AS Procedimiento,
-    modify_date AS UltimaModificacion
-FROM sys.procedures
-WHERE name IN (
-    'sp_RegistrarProducto',
-    'sp_ConsultarProducto',
-    'sp_EditarProducto',
-    'sp_ListarProductos'
-);
