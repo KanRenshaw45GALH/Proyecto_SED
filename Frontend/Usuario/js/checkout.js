@@ -273,7 +273,7 @@ async function confirmarCompra() {
                     <strong>${escaparHTML(codigo)}</strong>
                 </p>
 
-                <a href="mis-facturas.html?codigo=${encodeURIComponent(codigo)}">
+                href="imprimir-factura.html?codigo=${encodeURIComponent(codigo)}"
                     Consultar mi factura
                 </a>
 
@@ -285,15 +285,10 @@ async function confirmarCompra() {
 
             </div>
         `;
-
         totalCheckout.textContent = formatoDinero.format(0);
-
         datosPago.innerHTML = '';
-
         btnConfirmar.hidden = true;
-
         mensajeCheckout.textContent = '';
-
     } catch (error) {
 
         mensajeCheckout.textContent = error.message;

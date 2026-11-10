@@ -126,3 +126,17 @@ WHERE ID_Venta = 2;
 EXEC sp_ConsultarFacturaUsuario
     @Factura_Codigo = 2,
     @ID_Usuario = 6;
+
+
+USE MueblExpress;
+GO
+
+SELECT
+    ID_Usuario,
+    Nombre,
+    Apellido,
+    Email,
+    Rol,
+    Estado
+FROM Usuarios
+WHERE Email = 'andrea@gmail.com';

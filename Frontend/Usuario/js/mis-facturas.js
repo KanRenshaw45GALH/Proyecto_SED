@@ -1,13 +1,27 @@
-const contenedorFactura = document.getElementById('contenedorFactura');
-const mensajeFactura = document.getElementById('mensajeFactura');
-const btnImprimir = document.getElementById('btnImprimir');
-const parametros = new URLSearchParams(window.location.search);
-const codigoFactura = parametros.get('codigo');
 
-btnImprimir.addEventListener('click', () => {
-    window.print();
-});
+// Elementos del historial
+const listaFacturas = document.getElementById('listaFacturas');
+const cantidadFacturas = document.getElementById('cantidadFacturas');
+const mensajeFacturas = document.getElementById('mensajeFacturas');
 
+// Formatear dinero
+function formatoDinero(valor) {
+    return Number(valor || 0).toLocaleString('es-SV', {
+        style: 'currency',
+        currency: 'USD'
+    });
+}
+
+// Formatear fecha
+function formatoFecha(fecha) {
+    return new Date(fecha).toLocaleDateString('es-SV', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+}
+
+// Escapar contenido HTML
 function escaparHTML(valor) {
     return String(valor ?? '').replace(/[&<>"']/g, caracter => ({
         '&': '&amp;',
@@ -18,138 +32,91 @@ function escaparHTML(valor) {
     })[caracter]);
 }
 
-function formatoDinero(valor) {
-    return Number(valor || 0).toLocaleString('es-SV', {
-        style: 'currency',
-        currency: 'USD'
-    });
+// Mostrar las facturas
+function mostrarFacturas(facturas) {
+
+    cantidadFacturas.textContent =
+        `${facturas.length} ${facturas.length === 1 ? 'registro' : 'registros'}`;
+
+    if (facturas.length === 0) {
+        listaFacturas.innerHTML = `
+            <div class="facturas-vacias">
+                <h3>Aún no tienes facturas</h3>
+                <p>Cuando realices una compra, podrás consultar aquí tus facturas.</p>
+                <a href="Productos.html">Explorar productos</a>
+            </div>
+        `;
+        return;
+    }
+
+    listaFacturas.innerHTML = facturas.map(factura => {
+
+        const codigo = Number(factura.Factura_Codigo);
+        const estado = String(factura.Estado_Pago || '');
+
+        return `
+            <article class="factura-registro">
+
+                <div class="factura-registro-codigo">
+                    <span>Factura</span>
+                    <strong>#${escaparHTML(codigo)}</strong>
+                </div>
+
+                <div class="factura-registro-fecha">
+                    <span>Fecha de compra</span>
+                    <strong>${escaparHTML(formatoFecha(factura.Fecha_Compra))}</strong>
+                </div>
+
+                <div class="factura-registro-total">
+                    <span>Total</span>
+                    <strong>${formatoDinero(factura.Monto_Total)}</strong>
+
+                    <span class="factura-registro-estado">
+                        ${escaparHTML(estado)}
+                    </span>
+                </div>
+
+                <div class="factura-registro-accion">
+                    <a
+                        href="imprimir-factura.html?codigo=${encodeURIComponent(codigo)}"
+                        class="btn-ver-factura"
+                    >
+                        Imprimir factura
+                    </a>
+                </div>
+
+            </article>
+        `;
+
+    }).join('');
 }
 
-function formatoFecha(fecha) {
-    return new Date(fecha).toLocaleDateString('es-SV', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-    });
-}
+// Consultar las facturas del comprador
+async function cargarFacturas() {
 
-async function cargarFactura() {
     try {
-        if (!codigoFactura || !/^\d+$/.test(codigoFactura) || Number(codigoFactura) <= 0) {
-            throw new Error('El código de factura no es válido.');
-        }
 
-        const respuesta = await Api.get(
-            `/ventas/mi-factura/${encodeURIComponent(codigoFactura)}`
-        );
+        const respuesta = await Api.get('/ventas/mis-compras');
 
-        if (!respuesta.factura || respuesta.factura.length === 0) {
-            throw new Error('No se encontraron detalles de esta factura.');
-        }
+        mostrarFacturas(respuesta.compras || []);
 
-        mostrarFactura(respuesta.factura);
+        mensajeFacturas.textContent = '';
 
     } catch (error) {
-        contenedorFactura.innerHTML = `
-            <div class="factura-error">
-                <h2>No se pudo cargar la factura</h2>
+
+        cantidadFacturas.textContent = '';
+
+        listaFacturas.innerHTML = `
+            <div class="facturas-error">
+                <h3>No se pudieron cargar tus facturas</h3>
                 <p>${escaparHTML(error.message)}</p>
             </div>
         `;
+
+        mensajeFacturas.textContent = '';
+
     }
 }
 
-function mostrarFactura(factura) {
-    const datos = factura[0];
-
-    const productosHTML = factura.map(producto => `
-        <tr>
-            <td>${escaparHTML(producto.Producto)}</td>
-            <td>${escaparHTML(producto.Categoria)}</td>
-            <td>${producto.Cantidad}</td>
-            <td>${formatoDinero(producto.Precio_Unitario)}</td>
-            <td>${formatoDinero(producto.Subtotal)}</td>
-        </tr>
-    `).join('');
-
-    const estado = escaparHTML(datos.Estado_Pago);
-
-    contenedorFactura.innerHTML = `
-        <div class="factura-superior">
-            <div>
-                <h1>MueblExpress</h1>
-                <p>Tu hogar, nuestro compromiso.</p>
-            </div>
-
-            <div>
-                <h2>FACTURA</h2>
-                <p class="factura-codigo">
-                    Código: ${escaparHTML(datos.Factura_Codigo)}
-                </p>
-            </div>
-        </div>
-
-        <section class="factura-seccion">
-            <h2>Información del comprador</h2>
-
-            <div class="factura-datos">
-                <div class="factura-dato">
-                    <strong>Nombre completo</strong>
-                    ${escaparHTML(datos.Comprador)}
-                    ${escaparHTML(datos.Apellido)}
-                </div>
-
-                <div class="factura-dato">
-                    <strong>Correo electrónico</strong>
-                    ${escaparHTML(datos.Email)}
-                </div>
-
-                <div class="factura-dato">
-                    <strong>Fecha de compra</strong>
-                    ${formatoFecha(datos.Fecha_Compra)}
-                </div>
-
-                <div class="factura-dato">
-                    <strong>Estado del pago</strong>
-                    <span class="factura-estado">${estado}</span>
-                </div>
-
-                <div class="factura-dato">
-                    <strong>Método de pago</strong>
-                    ${escaparHTML(datos.Metodo_Pago)}
-                </div>
-            </div>
-        </section>
-
-        <section class="factura-seccion">
-            <h2>Detalle de productos</h2>
-
-            <table class="factura-tabla">
-                <thead>
-                    <tr>
-                        <th>Producto</th>
-                        <th>Categoría</th>
-                        <th>Cantidad</th>
-                        <th>Precio</th>
-                        <th>Subtotal</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    ${productosHTML}
-                </tbody>
-            </table>
-
-            <div class="factura-total">
-                <div>
-                    <p>Total de la compra</p>
-                    <strong>${formatoDinero(datos.Monto_Total)}</strong>
-                </div>
-            </div>
-        </section>
-    `;
-
-    mensajeFactura.textContent = 'Factura cargada correctamente.';
-}
-
-cargarFactura();
+// Inicializar historial
+cargarFacturas();

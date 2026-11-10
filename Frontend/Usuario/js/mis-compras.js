@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     </div>
 
                     <a
-                        href="mis-facturas.html?codigo=${encodeURIComponent(compra.Factura_Codigo)}"
+                        href="imprimir-factura.html?codigo=${encodeURIComponent(compra.Factura_Codigo)}"
                         class="compra-factura"
                     >
                         Ver factura

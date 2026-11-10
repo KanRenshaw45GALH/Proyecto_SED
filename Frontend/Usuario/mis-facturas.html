@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -12,27 +13,37 @@
 
     <header id="navbar"></header>
 
-    <main class="factura-contenedor">
+    <main class="historial-facturas-contenedor">
 
-        <div class="factura-acciones">
+        <div class="historial-facturas-encabezado">
+            <div>
+                <h1>Mis facturas</h1>
+                <p>Consulta y descarga las facturas de tus compras.</p>
+            </div>
+
             <a href="mis-compras.html" class="btn-volver">
                 ← Volver a mis compras
             </a>
-
-            <button id="btnImprimir" class="btn-imprimir">
-                Imprimir factura
-            </button>
         </div>
 
-        <section id="contenedorFactura" class="factura-documento">
+        <section class="historial-facturas-documento">
 
-            <div class="factura-cargando">
-                Cargando factura...
+            <div class="historial-facturas-titulo">
+                <h2>Historial de facturas</h2>
+                <span id="cantidadFacturas">Cargando...</span>
             </div>
 
-        </section>
+            <div id="listaFacturas">
 
-        <p id="mensajeFactura" class="mensaje-factura"></p>
+                <p class="facturas-cargando">
+                    Cargando tus facturas...
+                </p>
+
+            </div>
+
+            <p id="mensajeFacturas" class="mensaje-facturas"></p>
+
+        </section>
 
     </main>
 
