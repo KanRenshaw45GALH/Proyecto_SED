@@ -34,7 +34,7 @@ const registrarUsuario = async (req, res) => {
                 mensaje: 'Uno o más campos superan la longitud permitida.'
             });
         }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
             return res.status(400).json({
                 mensaje: 'El correo electrónico no es válido.'
             });
@@ -80,6 +80,7 @@ const registrarUsuario = async (req, res) => {
 
 
 //Login de usuario
+// Login de usuario
 const loginUsuario = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -94,6 +95,7 @@ const loginUsuario = async (req, res) => {
         }
 
         const pool = await poolPromise;
+
         const resultado = await pool.request()
             .input('Email', sql.VarChar(100), email.trim())
             .execute('sp_LoginUsuario');
@@ -105,6 +107,7 @@ const loginUsuario = async (req, res) => {
         }
 
         const usuario = resultado.recordset[0];
+
         const passwordValida = await bcrypt.compare(
             password,
             usuario.PasswordHash
@@ -115,10 +118,37 @@ const loginUsuario = async (req, res) => {
                 mensaje: 'Credenciales inválidas.'
             });
         }
+
+        // Excluir el hash de la respuesta.
         const {
             PasswordHash,
             ...datosUsuario
         } = usuario;
+
+        // Crear una nueva sesión para el usuario.
+        await new Promise((resolve, reject) => {
+            req.session.regenerate(error => {
+                if (error) reject(error);
+                else resolve();
+            });
+        });
+
+        // Guardar los datos necesarios en la sesión.
+        req.session.usuario = {
+            ID_Usuario: usuario.ID_Usuario,
+            Nombre: usuario.Nombre,
+            Apellido: usuario.Apellido,
+            Email: usuario.Email,
+            Rol: usuario.Rol
+        };
+
+        // Asegurar que la sesión se guarde antes de responder.
+        await new Promise((resolve, reject) => {
+            req.session.save(error => {
+                if (error) reject(error);
+                else resolve();
+            });
+        });
 
         res.status(200).json({
             mensaje: 'Inicio de sesión exitoso.',
@@ -130,6 +160,96 @@ const loginUsuario = async (req, res) => {
 
         res.status(500).json({
             mensaje: 'Error al iniciar sesión.'
+        });
+    }
+};
+
+// Consultar sesión actual
+const consultarSesion = (req, res) => {
+    if (!req.session.usuario) {
+        return res.status(401).json({
+            mensaje: 'No hay una sesión activa.'
+        });
+    }
+
+    res.status(200).json({
+        mensaje: 'Sesión activa.',
+        usuario: req.session.usuario
+    });
+};
+
+
+// Cerrar sesión
+const cerrarSesion = (req, res) => {
+    req.session.destroy(error => {
+        if (error) {
+            console.error('Error al cerrar sesión:', error);
+
+            return res.status(500).json({
+                mensaje: 'No se pudo cerrar la sesión.'
+            });
+        }
+
+        res.clearCookie('mueblexpress.sid', {
+            httpOnly: true,
+            secure: false,
+            sameSite: 'lax'
+        });
+
+        res.status(200).json({
+            mensaje: 'Sesión cerrada exitosamente.'
+        });
+    });
+};
+
+
+// Consultar información del perfil del comprador
+const obtenerPerfil = async (req, res) => {
+    try {
+        // Comprobar que exista una sesión.
+        if (!req.session.usuario) {
+            return res.status(401).json({
+                mensaje: 'Debes iniciar sesión para consultar tu perfil.'
+            });
+        }
+
+        // Obtener el ID desde la sesión, no desde el navegador.
+        const idUsuario = req.session.usuario.ID_Usuario;
+
+        const pool = await poolPromise;
+
+        const resultado = await pool.request()
+            .input('ID_Usuario', sql.Int, idUsuario)
+            .query(`
+                SELECT
+                    ID_Usuario,
+                    Nombre,
+                    Apellido,
+                    Fecha_nacimiento,
+                    Telefono,
+                    Email,
+                    Rol
+                FROM Usuarios
+                WHERE ID_Usuario = @ID_Usuario
+                  AND Estado = 1;
+            `);
+
+        if (resultado.recordset.length === 0) {
+            return res.status(404).json({
+                mensaje: 'No se encontró la información del usuario.'
+            });
+        }
+
+        res.status(200).json({
+            mensaje: 'Perfil consultado exitosamente.',
+            usuario: resultado.recordset[0]
+        });
+
+    } catch (error) {
+        console.error('Error al consultar el perfil:', error);
+
+        res.status(500).json({
+            mensaje: 'Error al consultar el perfil.'
         });
     }
 };
@@ -185,9 +305,13 @@ const eliminarUsuario = async(req, res) => {
     }
 };
 
+
 module.exports = {
     registrarUsuario,
     loginUsuario,
+    consultarSesion,
+    cerrarSesion,
+    obtenerPerfil,
     listarUsuarios,
     eliminarUsuario
 };

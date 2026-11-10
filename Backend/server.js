@@ -1,17 +1,43 @@
 const express = require('express');
 const path = require('path');
+const session = require('express-session');
+
 require('dotenv').config();
 
 const { poolPromise } = require('./config/database');
+
 const productosRoutes = require('./routes/productos');
 const usuariosRoutes = require('./routes/usuarios');
 const ventasRoutes = require('./routes/ventas');
 
 const app = express();
+
+// Interpretar solicitudes JSON.
 app.use(express.json());
+
+// Configuración de sesiones.
+app.use(session({
+    name: 'mueblexpress.sid',
+
+    secret: process.env.SESSION_SECRET,
+
+    resave: false,
+    saveUninitialized: false,
+
+    cookie: {
+        httpOnly: true,
+        secure: false, // Cambiar a true cuando utilicemos HTTPS.
+        sameSite: 'lax',
+        maxAge: 2 * 60 * 60 * 1000
+    }
+}));
+
+// Rutas de la API.
 app.use('/api/productos', productosRoutes);
 app.use('/api/usuarios', usuariosRoutes);
 app.use('/api/ventas', ventasRoutes);
+
+// Archivos estáticos del frontend.
 app.use(express.static(path.join(__dirname, '..', 'Frontend')));
 
 // Verificar funcionamiento del servidor.

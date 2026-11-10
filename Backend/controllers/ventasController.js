@@ -17,7 +17,7 @@ const crearVenta = async(req, res) => {
             .input('ID_Usuario', sql.Int, id_usuario)
             .execute('sp_CrearVenta');
 
-        const id_venta = resVenta.recordset[0].ID_Venta;
+        const id_venta = resVenta.recordset[0].Id_Venta;
         const codigo_factura = resVenta.recordset[0].Factura_Codigo; 
 
         // Registrar detalles de productos

@@ -1622,3 +1622,580 @@ button {
         width: 210px;
     }
 }
+
+
+
+/* ==========================================
+   MUEBLEXPRESS - REDISEÑO DE CUENTAS
+========================================== */
+
+.cuenta-body {
+    min-height: 100vh;
+    margin: 0;
+    background: #f7f1e6;
+    color: #263b36;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.cuenta-header {
+    min-height: 76px;
+    padding: 0 5%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 2;
+}
+
+.cuenta-logo {
+    color: #1b7f74;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-decoration: none;
+}
+
+.cuenta-volver {
+    color: #2f6fa8;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cuenta-volver:hover {
+    color: #1b7f74;
+}
+
+
+/* CONTENEDOR PRINCIPAL */
+
+.cuenta-contenedor {
+    width: min(1180px, 92%);
+    min-height: 680px;
+    margin: 45px auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 18px 55px rgba(39, 65, 57, 0.10);
+}
+
+.cuenta-panel {
+    min-width: 0;
+    padding: 48px;
+}
+
+
+/* PANEL DE BIENVENIDA */
+
+.cuenta-presentacion {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        linear-gradient(145deg, rgba(27, 127, 116, 0.97), rgba(17, 81, 75, 0.98));
+    color: #ffffff;
+}
+
+.cuenta-presentacion-contenido {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.cuenta-etiqueta {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #f0ca73;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.cuenta-presentacion h1 {
+    max-width: 430px;
+    margin: 0 0 22px;
+    color: #ffffff;
+    font-size: clamp(2.1rem, 3.5vw, 3.1rem);
+    line-height: 1.16;
+    letter-spacing: -1.5px;
+}
+
+.cuenta-presentacion p {
+    max-width: 400px;
+    margin: 0;
+    color: #e4f1ed;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.cuenta-decoracion {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cuenta-decoracion-uno {
+    width: 350px;
+    height: 350px;
+    right: -160px;
+    top: -120px;
+}
+
+.cuenta-decoracion-dos {
+    width: 260px;
+    height: 260px;
+    right: -100px;
+    bottom: -110px;
+}
+
+.cuenta-beneficios {
+    display: grid;
+    gap: 17px;
+    margin-top: 40px;
+}
+
+.cuenta-beneficio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    font-size: 0.92rem;
+}
+
+.cuenta-beneficio span {
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #d4a017;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.cuenta-frase {
+    margin-top: 55px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #dcebe6;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.cuenta-frase span {
+    margin-right: 8px;
+    color: #e3bd65;
+    font-size: 2rem;
+    font-weight: 800;
+    vertical-align: -8px;
+}
+
+
+/* PANEL DEL FORMULARIO */
+
+.cuenta-panel-registro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.cuenta-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    max-width: 590px;
+    margin: 0 auto;
+}
+
+.cuenta-titulo {
+    margin-bottom: 2px;
+}
+
+.cuenta-titulo > span {
+    color: #b58a32;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.cuenta-titulo h2 {
+    margin: 10px 0 7px;
+    color: #1b7f74;
+    font-size: 2.25rem;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.cuenta-titulo p {
+    margin: 0;
+    color: #7b8985;
+    font-size: 0.92rem;
+}
+
+
+/* CAMPOS */
+
+#form-registro {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.cuenta-fila {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.cuenta-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.cuenta-campo label {
+    color: #455a54;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.cuenta-campo input {
+    width: 100%;
+    min-width: 0;
+    height: 47px;
+    padding: 0 13px;
+    border: 1px solid #dfe6e2;
+    border-radius: 8px;
+    outline: none;
+    background: #fbfcfa;
+    color: #263b36;
+    font-family: inherit;
+    font-size: 0.88rem;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.cuenta-campo input::placeholder {
+    color: #a2ada8;
+}
+
+.cuenta-campo input:hover {
+    border-color: #a8c9c0;
+}
+
+.cuenta-campo input:focus {
+    border-color: #1b7f74;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(27, 127, 116, 0.11);
+}
+
+
+/* MENSAJES */
+
+.cuenta-mensaje {
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.cuenta-mensaje.error {
+    border: 1px solid #f2c7c0;
+    background: #fff0ed;
+    color: #a83224;
+}
+
+.cuenta-mensaje.exito {
+    border: 1px solid #c4e6cf;
+    background: #edf9f0;
+    color: #216b3a;
+}
+
+
+/* BOTÓN */
+
+.cuenta-boton {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 8px;
+    background: #1b7f74;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.cuenta-boton:hover {
+    background: #145f58;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(27, 127, 116, 0.2);
+}
+
+.cuenta-boton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ACCESO AL LOGIN */
+
+.cuenta-alternativa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 0;
+    color: #71817b;
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+.cuenta-alternativa p {
+    margin: 0;
+}
+
+.cuenta-alternativa a {
+    color: #2f6fa8;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.cuenta-alternativa a:hover {
+    color: #1b7f74;
+    text-decoration: underline;
+}
+
+
+/* PIE DE PÁGINA */
+
+.cuenta-footer {
+    padding: 18px;
+    color: #89958f;
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+.cuenta-footer p {
+    margin: 0;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .cuenta-contenedor {
+        grid-template-columns: 0.8fr 1.2fr;
+    }
+
+    .cuenta-panel {
+        padding: 35px;
+    }
+
+    .cuenta-presentacion h1 {
+        font-size: 2.3rem;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .cuenta-contenedor {
+        grid-template-columns: 1fr;
+        margin: 25px auto;
+    }
+
+    .cuenta-presentacion {
+        min-height: 360px;
+        padding: 38px;
+    }
+
+    .cuenta-presentacion h1 {
+        max-width: 500px;
+        font-size: 2.4rem;
+    }
+
+    .cuenta-frase {
+        margin-top: 30px;
+    }
+
+    .cuenta-panel-registro {
+        padding: 38px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .cuenta-header {
+        min-height: 65px;
+        padding: 0 5%;
+    }
+
+    .cuenta-logo {
+        font-size: 1.35rem;
+    }
+
+    .cuenta-volver {
+        font-size: 0.82rem;
+    }
+
+    .cuenta-presentacion {
+        min-height: 330px;
+        padding: 28px;
+    }
+
+    .cuenta-presentacion h1 {
+        font-size: 2rem;
+    }
+
+    .cuenta-presentacion p {
+        font-size: 0.9rem;
+    }
+
+    .cuenta-panel-registro {
+        padding: 28px 22px;
+    }
+
+    .cuenta-titulo h2 {
+        font-size: 1.9rem;
+    }
+
+    .cuenta-fila {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+}
+
+
+
+/* Opciones de cuenta del comprador */
+
+.nav-cuenta {
+    position: relative;
+}
+
+.nav-usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border: 1px solid #d8dfdf;
+    border-radius: 8px;
+    color: #1b7f74;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+}
+
+.nav-usuario::-webkit-details-marker {
+    display: none;
+}
+
+.nav-usuario svg {
+    width: 19px;
+    height: 19px;
+}
+
+.nav-cuenta-flecha {
+    transition: transform 0.2s;
+}
+
+.nav-cuenta[open] .nav-cuenta-flecha {
+    transform: rotate(180deg);
+}
+
+.nav-cuenta-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1000;
+    width: 245px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #e3e9e8;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.nav-cuenta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    border-bottom: 1px solid #edf0f0;
+}
+
+.nav-cuenta-info strong {
+    color: #1b7f74;
+}
+
+.nav-cuenta-info small {
+    color: #78909c;
+    overflow-wrap: anywhere;
+}
+
+.nav-opcion-cuenta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    color: #455a54;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.nav-opcion-cuenta svg,
+.nav-cerrar-sesion svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.nav-opcion-cuenta:hover {
+    background: #f1f8f6;
+    color: #1b7f74;
+}
+
+.nav-cerrar-sesion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 5px;
+    padding: 12px;
+    border: none;
+    border-top: 1px solid #edf0f0;
+    border-radius: 8px;
+    background: transparent;
+    color: #d9573b;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nav-cerrar-sesion:hover {
+    background: #fff0ed;
+}

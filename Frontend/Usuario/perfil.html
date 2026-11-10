@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Consulta tu información personal en MueblExpress.">
+
+    <title>Mi perfil | MueblExpress</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/perfil.css">
+</head>
+
+<body>
+
+    <header id="navbar"></header>
+
+    <main class="perfil-contenedor">
+
+        <section class="perfil-encabezado">
+            <span class="perfil-etiqueta">MI CUENTA</span>
+
+            <h1>Mi perfil</h1>
+
+            <p>
+                Consulta tu información personal y los datos de tu cuenta.
+            </p>
+        </section>
+
+        <section class="perfil-tarjeta">
+
+            <div class="perfil-identidad">
+                <div class="perfil-avatar">👤</div>
+
+                <div>
+                    <h2 id="perfil-nombre">Cargando...</h2>
+                    <p id="perfil-rol">Comprador</p>
+                </div>
+            </div>
+
+            <div class="perfil-separador"></div>
+
+            <h3>Información personal</h3>
+
+            <div class="perfil-grid">
+
+                <div class="perfil-campo">
+                    <span>Nombre</span>
+                    <strong id="perfil-nombre-dato">--</strong>
+                </div>
+
+                <div class="perfil-campo">
+                    <span>Apellido</span>
+                    <strong id="perfil-apellido">--</strong>
+                </div>
+
+                <div class="perfil-campo">
+                    <span>Correo electrónico</span>
+                    <strong id="perfil-email">--</strong>
+                </div>
+
+                <div class="perfil-campo">
+                    <span>Teléfono</span>
+                    <strong id="perfil-telefono">--</strong>
+                </div>
+
+                <div class="perfil-campo">
+                    <span>Fecha de nacimiento</span>
+                    <strong id="perfil-fecha">--</strong>
+                </div>
+
+            </div>
+
+            <p id="perfil-mensaje" class="perfil-mensaje" role="status"></p>
+
+            <a href="index.html" class="perfil-volver">
+                Volver a la tienda
+            </a>
+
+        </section>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/Navbar.js"></script>
+    <script src="js/perfil.js"></script>
+
+</body>
+</html>
