@@ -1,4 +1,3 @@
-
 const usuario = Auth.proteger();
 
 if (usuario) {
@@ -127,13 +126,10 @@ async function cargarProductos(categoria = '') {
                 <td colspan="8">Cargando productos...</td>
             </tr>
         `;
-
         const ruta = categoria
             ? `/productos?categoria=${encodeURIComponent(categoria)}`
             : '/productos';
-
         const datos = await Api.get(ruta);
-
         mostrarProductos(datos.productos);
 
     } catch (error) {
@@ -142,7 +138,6 @@ async function cargarProductos(categoria = '') {
                 <td colspan="8">${escaparHTML(error.message)}</td>
             </tr>
         `;
-
         console.error('Error al cargar productos:', error);
     }
 }
@@ -161,7 +156,6 @@ function mostrarProductos(productos) {
     tablaProductos.innerHTML = productos.map(producto => `
         <tr>
             <td>${producto.ID_Producto}</td>
-
             <td>
                 ${
                     producto.Imagen
@@ -174,13 +168,9 @@ function mostrarProductos(productos) {
                         : '<span class="sin-imagen">Sin imagen</span>'
                 }
             </td>
-
             <td>${escaparHTML(producto.Nombre)}</td>
-
             <td>${escaparHTML(producto.Categoria)}</td>
-
             <td>${formatearPrecio(producto.Precio)}</td>
-
             <td>${producto.Stock}</td>
 
             <td>
@@ -196,9 +186,43 @@ function mostrarProductos(productos) {
                     data-id="${producto.ID_Producto}">
                     Editar
                 </button>
+
+                <button
+                    class="btn btn-eliminar"
+                    type="button"
+                    data-id="${producto.ID_Producto}">
+                    Eliminar
+                </button>
             </td>
         </tr>
     `).join('');
+}
+
+
+
+// Desactivar un producto.
+async function eliminarProducto(id) {
+    // Buscar el producto en la lista actual.
+    const producto = await Api.get(`/productos/${id}`);
+    const nombre = producto.producto.Nombre;
+    // Solicitar confirmación.
+    const confirmar = window.confirm(
+        `¿Estás seguro de que deseas desactivar "${nombre}"?\n\nEl producto dejará de aparecer en el catálogo, pero sus datos se conservarán.`
+    );
+    if (!confirmar) {
+        return;
+    }
+    try {
+        const respuesta = await Api.del(`/productos/${id}`);
+        mostrarAviso(
+            respuesta.mensaje || 'Producto desactivado correctamente.',
+            'ok'
+        );
+        // Actualizar la tabla.
+        await cargarProductos(filtroCategoria.value);
+    } catch (error) {
+        mostrarAviso(error.message, 'error');
+    }
 }
 
 // Filtrar productos por categoría.
@@ -214,9 +238,7 @@ botonSalir.addEventListener('click', () => {
 // Registrar o editar un producto.
 formularioProducto.addEventListener('submit', async (e) => {
     e.preventDefault();
-
     const editando = Boolean(campoId.value);
-
     const categoria = document.getElementById('categoria').value;
     const nombre = document.getElementById('nombre').value.trim();
     const descripcion = document.getElementById('descripcion').value.trim();
@@ -289,7 +311,6 @@ formularioProducto.addEventListener('submit', async (e) => {
 
         // Enviar al Backend.
         let respuesta;
-
         if (editando) {
             respuesta = await Api.put(
                 `/productos/${campoId.value}`,
@@ -364,36 +385,41 @@ function prepararEdicion(producto) {
     });
 }
 
-// Detectar clics en los botones de edición.
+
+// Detectar clics en los botones de edición y eliminación.
 tablaProductos.addEventListener('click', async (e) => {
-    const boton = e.target.closest('.btn-editar');
+    const botonEditar = e.target.closest('.btn-editar');
+    const botonEliminar = e.target.closest('.btn-eliminar');
 
-    if (!boton) return;
+    // Si se presionó Editar.
+    if (botonEditar) {
+        const id = botonEditar.dataset.id;
 
-    const id = boton.dataset.id;
+        try {
+            const datos = await Api.get(`/productos/${id}`);
+            prepararEdicion(datos.producto);
+        } catch (error) {
+            mostrarAviso(error.message, 'error');
+        }
+        return;
+    }
 
-    try {
-        const datos = await Api.get(`/productos/${id}`);
-
-        prepararEdicion(datos.producto);
-
-    } catch (error) {
-        mostrarAviso(error.message, 'error');
+    // Si se presionó Eliminar.
+    if (botonEliminar) {
+        const id = botonEliminar.dataset.id;
+        await eliminarProducto(id);
     }
 });
+
 
 // Cancelar edición.
 botonCancelar.addEventListener('click', () => {
     formularioProducto.reset();
-
     campoId.value = '';
-
     limpiarVistaPrevia();
-
     tituloFormulario.textContent = 'Registrar producto';
     botonGuardar.textContent = 'Registrar producto';
     botonCancelar.hidden = true;
-
     aviso.hidden = true;
 });
 

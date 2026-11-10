@@ -177,3 +177,15 @@ tr:last-child td { border-bottom: 0; }
     color: var(--tinta-suave);
     font-size: 12px;
 }
+
+/* Botón para desactivar productos */
+.btn-eliminar {
+    background: #c0392b;
+    color: #fff;
+    margin-left: 5px;
+}
+
+.btn-eliminar:hover {
+    background: #922b21;
+    color: #fff;
+}
