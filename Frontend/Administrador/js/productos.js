@@ -180,19 +180,21 @@ function mostrarProductos(productos) {
             </td>
 
             <td>
-                <button
-                    class="btn btn-editar"
-                    type="button"
-                    data-id="${producto.ID_Producto}">
-                    Editar
-                </button>
+                <div class="acciones-fila">
+                    <button
+                        type="button"
+                        class="btn btn-pequeno btn-secundario btn-editar"
+                        data-id="${producto.ID_Producto}">
+                        Editar
+                    </button>
 
-                <button
-                    class="btn btn-eliminar"
-                    type="button"
-                    data-id="${producto.ID_Producto}">
-                    Eliminar
-                </button>
+                    <button
+                        type="button"
+                        class="btn btn-pequeno btn-roble btn-eliminar"
+                        data-id="${producto.ID_Producto}">
+                        Eliminar
+                    </button>
+                </div>
             </td>
         </tr>
     `).join('');

@@ -105,6 +105,7 @@ ORDER BY ID_Usuario;
 
 
 
+
 DECLARE @ID_Usuario INT = 6;
 EXEC sp_CrearVenta
     @ID_Usuario = @ID_Usuario;
