@@ -39,7 +39,7 @@ SELECT * FROM Productos;
 USE MueblExpress;
 GO
 
-INSERT INTO dbo.Usuario
+INSERT INTO Usuarios
 (
     Nombre,
     Apellido,
@@ -92,66 +92,6 @@ GO
 node -e "const bcrypt=require('bcryptjs'); console.log('MARIA:',bcrypt.hashSync('VendedorMuebl2026*',10)); console.log('ROBERTO:',bcrypt.hashSync('AdminMueblExpress2026*',10));"
 */
 
-
-USE MueblExpress;
-GO
-
-INSERT INTO dbo.Usuario
-(
-    Nombre,
-    Apellido,
-    Fecha_nacimiento,
-    Telefono,
-    Email,
-    Password,
-    Rol
-)
-VALUES
--- 1. Comprador: Carlos
-(
-    'Carlos',
-    'Lopez',
-    '2007-05-15',
-    '76543210',
-    'carlos@gmail.com',
-    'HASH_DE_PRUEBA_001',
-    'Comprador'
-),
-
--- 2. Vendedor: Maria
-(
-    'Maria',
-    'Garcia',
-    '1998-08-20',
-    '76543211',
-    'maria@gmail.com',
-    'PEGAR_HASH_BCRYPT_DE_MARIA',
-    'Vendedor'
-),
-
--- 3. Administrador: Roberto
-(
-    'Roberto',
-    'Martinez',
-    '1985-03-10',
-    '76543212',
-    'roberto@gmail.com',
-    'PEGAR_HASH_BCRYPT_DE_ROBERTO',
-    'Administrador'
-),
-
--- 4. Comprador: Pedro
-(
-    'Pedro',
-    'Lopez',
-    '2000-05-15',
-    '70000000',
-    'pedro@prueba.com',
-    'HASH_DE_PRUEBA',
-    'Comprador'
-);
-GO
-
 SELECT
     Nombre,
     Apellido,
@@ -160,5 +100,5 @@ SELECT
     Email,
     Password,
     Rol
-FROM dbo.Usuario
+FROM Usuarios
 ORDER BY ID_Usuario;
