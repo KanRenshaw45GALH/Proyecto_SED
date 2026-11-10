@@ -931,3 +931,564 @@ button {
     }
 
 }
+
+
+
+/* ==========================================
+   MUEBLEXPRESS - NUEVO NAVBAR
+========================================== */
+
+#navbar {
+    position: relative;
+    z-index: 1000;
+    width: 100%;
+}
+
+/* Contenedor principal */
+
+.navbar {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e7e1d7;
+    font-family: inherit;
+}
+
+.nav-contenedor {
+    min-height: 76px;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 10px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* ==========================================
+   LOGOTIPO
+========================================== */
+
+.nav-logo {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    text-decoration: none;
+    line-height: 1.2;
+}
+
+.nav-logo-nombre {
+    color: #1b7f74;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.nav-logo-descripcion {
+    margin-top: 5px;
+    color: #777777;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   MENÚ PRINCIPAL
+========================================== */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.nav-enlace,
+.nav-categorias summary {
+    color: #34443f;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.nav-enlace:hover,
+.nav-categorias summary:hover {
+    color: #1b7f74;
+}
+
+/* ==========================================
+   DESPLEGABLE DE CATEGORÍAS
+========================================== */
+
+.nav-categorias {
+    position: relative;
+}
+
+.nav-categorias summary {
+    list-style: none;
+}
+
+.nav-categorias summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-categorias summary span {
+    margin-left: 5px;
+    color: #d4a017;
+}
+
+.nav-categorias ul {
+    position: absolute;
+    top: calc(100% + 15px);
+    left: -15px;
+    z-index: 1100;
+    min-width: 180px;
+    margin: 0;
+    padding: 8px 0;
+    list-style: none;
+    background: #ffffff;
+    border: 1px solid #e8e3da;
+    border-radius: 7px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.nav-categorias li a {
+    display: block;
+    padding: 11px 16px;
+    color: #34443f;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.nav-categorias li a:hover {
+    background: #f7f1e6;
+    color: #1b7f74;
+}
+
+/* ==========================================
+   BUSCADOR
+========================================== */
+
+.nav-buscar {
+    display: flex;
+    align-items: center;
+    width: 210px;
+    height: 38px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: #f9f8f5;
+}
+
+.nav-buscar input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 10px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #34443f;
+    font-size: 12px;
+}
+
+.nav-buscar input:focus {
+    outline: none;
+}
+
+.nav-buscar button {
+    width: 38px;
+    height: 100%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    color: #1b7f74;
+    cursor: pointer;
+}
+
+.nav-buscar button:hover {
+    background: #eaf3f0;
+}
+
+.nav-buscar svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ==========================================
+   ACCIONES DEL NAVBAR
+========================================== */
+
+.nav-acciones {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-carrito {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #1b7f74;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-carrito:hover {
+    background: #eaf3f0;
+}
+
+.nav-carrito svg {
+    width: 21px;
+    height: 21px;
+}
+
+.nav-carrito .badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    min-width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border-radius: 20px;
+    background: #d9573b;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Botón iniciar sesión */
+
+.nav-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 37px;
+    padding: 0 17px;
+    border-radius: 5px;
+    background: #d4a017;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.nav-login:hover {
+    background: #b8890e;
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   BOTÓN DEL MENÚ MÓVIL
+========================================== */
+
+.nav-menu-movil {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 5px;
+    background: #1b7f74;
+    color: #ffffff;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+/* ==========================================
+   RESPONSIVE - TABLETS
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .nav-contenedor {
+        gap: 14px;
+        padding-left: 2%;
+        padding-right: 2%;
+    }
+
+    .nav-menu {
+        gap: 14px;
+    }
+
+    .nav-buscar {
+        width: 170px;
+    }
+
+    .nav-logo-nombre {
+        font-size: 21px;
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE - MÓVILES
+========================================== */
+
+@media (max-width: 760px) {
+
+    .nav-contenedor {
+        position: relative;
+        min-height: 68px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .nav-logo-nombre {
+        font-size: 22px;
+    }
+
+    .nav-menu-movil {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav-menu {
+        display: none;
+        order: 5;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 0;
+        border-top: 1px solid #e8e3da;
+    }
+
+    .nav-menu.nav-menu-abierto {
+        display: flex;
+    }
+
+    .nav-enlace,
+    .nav-categorias summary {
+        display: block;
+        padding: 13px 8px;
+    }
+
+    .nav-categorias ul {
+        position: static;
+        width: 100%;
+        margin-top: 8px;
+        box-shadow: none;
+        background: #f7f1e6;
+    }
+
+    .nav-buscar {
+        order: 6;
+        width: 100%;
+    }
+
+    .nav-acciones {
+        order: 7;
+        width: 100%;
+        justify-content: space-between;
+        padding: 5px 0;
+    }
+
+}
+
+
+
+/* =========================================
+   REGISTRO E INICIO DE SESIÓN
+========================================= */
+
+.cuenta-body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--crema, #f7f1e6);
+    color: #263238;
+    font-family: Arial, sans-serif;
+}
+
+.cuenta-header {
+    min-height: 75px;
+    padding: 0 7%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.cuenta-logo {
+    color: #1b7f74;
+    font-size: 1.7rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+.cuenta-volver {
+    color: #2f6fa8;
+    font-weight: 600;
+    text-decoration: none;
+}
+.cuenta-volver:hover {
+    text-decoration: underline;
+}
+.cuenta-contenedor {
+    width: min(1050px, 92%);
+    min-height: 600px;
+    margin: 45px auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.09);
+}
+.cuenta-panel {
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.cuenta-presentacion {
+    background: linear-gradient(145deg, #1b7f74, #145b56);
+    color: #ffffff;
+}
+.cuenta-etiqueta {
+    color: #d4a017;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.cuenta-presentacion h2 {
+    margin: 18px 0;
+    font-size: 2.3rem;
+    line-height: 1.2;
+}
+.cuenta-presentacion p {
+    line-height: 1.7;
+    color: #e5f3ef;
+}
+.cuenta-presentacion ul {
+    padding-left: 20px;
+    line-height: 2.2;
+}
+.cuenta-formulario {
+    gap: 18px;
+}
+.cuenta-titulo {
+    margin: 0 0 8px;
+    color: #1b7f74;
+    font-size: 1.9rem;
+}
+.cuenta-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.cuenta-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.cuenta-campo label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #455a64;
+}
+.cuenta-campo input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d8dfdf;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.cuenta-campo input:focus {
+    border-color: #1b7f74;
+    box-shadow: 0 0 0 3px rgba(27, 127, 116, 0.12);
+}
+.cuenta-mensaje {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+.cuenta-mensaje.error {
+    background: #fde8e5;
+    color: #a83224;
+}
+.cuenta-mensaje.exito {
+    background: #e2f4e9;
+    color: #216b3a;
+}
+.cuenta-boton {
+    min-height: 48px;
+    border: none;
+    border-radius: 9px;
+    background: #1b7f74;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+.cuenta-boton:hover {
+    background: #145f58;
+    transform: translateY(-2px);
+}
+.cuenta-boton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+.cuenta-alternativa {
+    margin: 5px 0 0;
+    text-align: center;
+    color: #607d8b;
+    font-size: 0.9rem;
+}
+.cuenta-alternativa a {
+    color: #2f6fa8;
+    font-weight: 700;
+    text-decoration: none;
+}
+.cuenta-footer {
+    padding: 20px;
+    text-align: center;
+    color: #78909c;
+    font-size: 0.85rem;
+}
+
+/* Adaptación para dispositivos pequeños */
+
+@media (max-width: 760px) {
+    .cuenta-contenedor {
+        grid-template-columns: 1fr;
+        margin: 25px auto;
+    }
+    .cuenta-presentacion {
+        padding: 30px;
+    }
+    .cuenta-panel {
+        padding: 30px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cuenta-header {
+        padding: 0 5%;
+    }
+    .cuenta-logo {
+        font-size: 1.35rem;
+    }
+    .cuenta-fila {
+        grid-template-columns: 1fr;
+    }
+}
