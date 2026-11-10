@@ -75,14 +75,13 @@ const registrarProducto = async (req, res) => {
             'Dormitorio',
             'Patio'
         ];
-
+        
         // Validar categoría.
         if (!categoriasPermitidas.includes(Categoria)) {
             return res.status(400).json({
                 mensaje: 'La categoría no es válida.'
             });
         }
-
         // Validar nombre.
         if (
             typeof Nombre !== 'string' ||
@@ -93,7 +92,6 @@ const registrarProducto = async (req, res) => {
                 mensaje: 'El nombre es obligatorio y no debe superar 70 caracteres.'
             });
         }
-
         // Validar descripción.
         if (
             Descripcion !== undefined &&
@@ -107,7 +105,6 @@ const registrarProducto = async (req, res) => {
 
         // Validar precio.
         const precio = Number(Precio);
-
         if (
             Precio === undefined ||
             Precio === null ||
@@ -122,7 +119,6 @@ const registrarProducto = async (req, res) => {
 
         // Validar stock.
         const stock = Number(Stock);
-
         if (
             Stock === undefined ||
             Stock === null ||
@@ -137,10 +133,8 @@ const registrarProducto = async (req, res) => {
 
         // Obtener la ruta de la imagen, si se proporcionó.
         const imagen = obtenerRutaImagen(req.file?.filename);
-
         // Registrar en SQL Server.
         const pool = await poolPromise;
-
         const resultado = await pool.request()
             .input('Categoria', sql.VarChar(15), Categoria)
             .input('Nombre', sql.VarChar(70), Nombre.trim())
@@ -155,7 +149,6 @@ const registrarProducto = async (req, res) => {
             ID_Producto: resultado.recordset[0].ID_Producto,
             Imagen: imagen
         });
-
     } catch (error) {
         console.error('Error al registrar producto:', error);
 
@@ -163,7 +156,6 @@ const registrarProducto = async (req, res) => {
         if (req.file) {
             eliminarImagen(req.file.filename);
         }
-
         res.status(500).json({
             mensaje: 'Error al registrar el producto.'
         });

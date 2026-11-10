@@ -135,3 +135,45 @@ tr:last-child td { border-bottom: 0; }
   .panel { padding: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+
+
+/* Fotografías de productos */
+.campo-imagen {
+    grid-column: 1 / -1;
+}
+.campo-imagen small {
+    color: var(--tinta-suave);
+    font-size: 12px;
+}
+.vista-previa {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 10px;
+    padding: 12px;
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+}
+.vista-previa img {
+    width: 120px;
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid var(--borde);
+    background: white;
+}
+.vista-previa p {
+    font-weight: 700;
+    color: var(--teal);
+}
+.imagen-producto-tabla {
+    width: 65px;
+    height: 55px;
+    object-fit: cover;
+    border: 1px solid var(--borde);
+    background: white;
+}
+.sin-imagen {
+    color: var(--tinta-suave);
+    font-size: 12px;
+}

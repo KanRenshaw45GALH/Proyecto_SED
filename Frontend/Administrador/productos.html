@@ -1,114 +1,234 @@
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Productos | MueblExpress Admin</title>
-  <link rel="stylesheet" href="css/estilos.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Productos | MueblExpress Admin</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="logo" href="dashboard.html">MueblExpress</a>
-    <button id="btn-salir" class="btn btn-secundario" type="button">Cerrar sesión</button>
-  </header>
 
-  <nav class="nav" aria-label="Principal">
-    <a href="dashboard.html">Dashboard</a>
-    <a href="productos.html" aria-current="page">Productos</a>
-    <a href="usuarios.html">Usuarios</a>
-  </nav>
+    <header class="topbar">
+        <a class="logo" href="dashboard.html">MueblExpress</a>
+        <button id="btn-salir" class="btn btn-secundario" type="button">
+            Cerrar sesión
+        </button>
+    </header>
 
-  <section class="banner banner--sala">
-  <h1>Gestión de productos</h1>
-  <p>Administra el catálogo, los precios y las existencias.</p>
-</section>
+    <nav class="nav" aria-label="Principal">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="productos.html" aria-current="page">Productos</a>
+        <a href="usuarios.html">Usuarios</a>
+    </nav>
 
-  <div class="layout">
-    <aside class="filtros">
-      <h3>Filtrar por</h3>
-      <div class="contenido-filtro">
-        <div class="campo">
-          <label for="filtro-categoria">Categoría</label>
-          <select id="filtro-categoria">
-            <option value="">Todas las categorías</option>
-            <option value="Comedor">Comedor</option>
-            <option value="Sala">Sala</option>
-            <option value="Dormitorio">Dormitorio</option>
-            <option value="Patio">Patio</option>
-          </select>
-        </div>
-      </div>
-    </aside>
+    <section class="banner banner--sala">
+        <h1>Gestión de productos</h1>
+        <p>Administra el catálogo, los precios y las existencias.</p>
+    </section>
 
-    <main class="contenido">
-      <section class="panel">
-        <h2 id="titulo-formulario">Registrar producto</h2>
-        <div id="aviso" class="aviso" role="alert" hidden></div>
+    <div class="layout">
 
-        <form id="form-producto" novalidate>
-          <input type="hidden" id="id-producto">
+        <aside class="filtros">
+            <h3>Filtrar por</h3>
 
-          <div class="campo">
-            <label for="categoria">Categoría</label>
-            <select id="categoria" name="categoria" required>
-              <option value="">Seleccionar categoría</option>
-              <option value="Comedor">Comedor</option>
-              <option value="Sala">Sala</option>
-              <option value="Dormitorio">Dormitorio</option>
-              <option value="Patio">Patio</option>
-            </select>
-          </div>
+            <div class="contenido-filtro">
+                <div class="campo">
+                    <label for="filtro-categoria">Categoría</label>
 
-          <div class="campo">
-            <label for="nombre">Nombre del producto</label>
-            <input type="text" id="nombre" name="nombre" maxlength="100" required>
-          </div>
+                    <select id="filtro-categoria">
+                        <option value="">Todas las categorías</option>
+                        <option value="Comedor">Comedor</option>
+                        <option value="Sala">Sala</option>
+                        <option value="Dormitorio">Dormitorio</option>
+                        <option value="Patio">Patio</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
 
-          <div class="campo">
-            <label for="descripcion">Descripción</label>
-            <textarea id="descripcion" name="descripcion" rows="3" required></textarea>
-          </div>
+        <main class="contenido">
 
-          <div class="campo">
-            <label for="precio">Precio ($)</label>
-            <input type="number" id="precio" name="precio" min="0.01" step="0.01" required>
-          </div>
+            <!-- Formulario de productos -->
+            <section class="panel">
 
-          <div class="campo">
-            <label for="stock">Existencias</label>
-            <input type="number" id="stock" name="stock" min="0" step="1" required>
-          </div>
+                <h2 id="titulo-formulario">Registrar producto</h2>
 
-          <div class="acciones">
-            <button id="btn-guardar" class="btn" type="submit">Registrar producto</button>
-            <button id="btn-cancelar" class="btn btn-secundario" type="button" hidden>Cancelar edición</button>
-          </div>
-        </form>
-      </section>
+                <div id="aviso" class="aviso" role="alert" hidden></div>
 
-      <section class="panel">
-        <h2>Productos registrados</h2>
-        <div class="tabla-contenedor">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th><th>Producto</th><th>Categoría</th>
-                <th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="tabla-productos">
-              <tr><td colspan="7">Los productos aparecerán aquí.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-  </div>
+                <form id="form-producto" novalidate>
 
-  <footer class="footer">MueblExpress © 2026 · Panel de administración</footer>
+                    <input type="hidden" id="id-producto">
 
-  <script src="js/api.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/productos.js"></script>
+                    <div class="campo">
+                        <label for="categoria">Categoría</label>
+
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="Comedor">Comedor</option>
+                            <option value="Sala">Sala</option>
+                            <option value="Dormitorio">Dormitorio</option>
+                            <option value="Patio">Patio</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nombre">Nombre del producto</label>
+
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="descripcion">Descripción</label>
+
+                        <textarea
+                            id="descripcion"
+                            name="descripcion"
+                            rows="3"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="campo">
+                        <label for="precio">Precio ($)</label>
+
+                        <input
+                            type="number"
+                            id="precio"
+                            name="precio"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="stock">Existencias</label>
+
+                        <input
+                            type="number"
+                            id="stock"
+                            name="stock"
+                            min="0"
+                            step="1"
+                            required
+                        >
+                    </div>
+
+                    <!-- Fotografía del producto -->
+                    <div class="campo campo-imagen">
+
+                        <label for="imagen">Fotografía del producto</label>
+
+                        <input
+                            type="file"
+                            id="imagen"
+                            name="Imagen"
+                            accept="image/jpeg, image/png, image/webp"
+                        >
+
+                        <small>
+                            Formatos permitidos: JPG, PNG y WEBP.
+                            Máximo 5 MB.
+                        </small>
+
+                        <div
+                            id="contenedor-vista-previa"
+                            class="vista-previa"
+                            hidden
+                        >
+                            <img
+                                id="vista-previa"
+                                src=""
+                                alt="Vista previa del producto"
+                            >
+
+                            <p id="texto-vista-previa">
+                                Fotografía seleccionada
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="acciones">
+
+                        <button
+                            id="btn-guardar"
+                            class="btn"
+                            type="submit"
+                        >
+                            Registrar producto
+                        </button>
+
+                        <button
+                            id="btn-cancelar"
+                            class="btn btn-secundario"
+                            type="button"
+                            hidden
+                        >
+                            Cancelar edición
+                        </button>
+
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Tabla de productos -->
+            <section class="panel">
+
+                <h2>Productos registrados</h2>
+
+                <div class="tabla-contenedor">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Imagen</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-productos">
+                            <tr>
+                                <td colspan="8">
+                                    Los productos aparecerán aquí.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="footer">
+        MueblExpress © 2026 · Panel de administración
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/productos.js"></script>
+
 </body>
 </html>

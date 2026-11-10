@@ -19,6 +19,7 @@ const almacenamiento = multer.diskStorage({
     filename: (req, file, cb) => {
         const extension = path.extname(file.originalname).toLowerCase();
         const nombre = `producto-${Date.now()}-${Math.round(Math.random() * 1E9)}${extension}`;
+
         cb(null, nombre);
     }
 });
@@ -45,6 +46,7 @@ const subirImagen = multer({
         fileSize: 5 * 1024 * 1024
     }
 });
+
 
 
 module.exports = subirImagen;
