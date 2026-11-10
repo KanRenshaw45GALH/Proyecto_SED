@@ -7,29 +7,31 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <main class="login">
-    <section class="login-marca">
-      <h1>MueblExpress</h1>
-      <p>Panel de administración: productos, existencias y usuarios.</p>
-    </section>
+  <header class="topbar">
+    <span class="logo">MueblExpress</span>
+  </header>
 
-    <section class="login-form">
-      <form id="form-login" novalidate>
-        <h2>Iniciar sesión</h2>
-        <div id="aviso" class="aviso aviso-error" role="alert" hidden></div>
+  <section class="banner banner--login">
+    <h1>Iniciar sesión</h1>
+    <p>Panel de administración: productos, existencias y usuarios.</p>
+  </section>
 
-        <div class="campo">
-          <label for="email">Correo electrónico</label>
-          <input id="email" name="email" type="email" autocomplete="username" required>
-        </div>
-        <div class="campo">
-          <label for="password">Contraseña</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" required>
-        </div>
+  <main class="login-caja">
+    <form id="form-login" class="panel" novalidate>
+      <h2>Acceso</h2>
+      <div id="aviso" class="aviso aviso-error" role="alert" hidden></div>
 
-        <button id="btn-entrar" class="btn" type="submit">Entrar</button>
-      </form>
-    </section>
+      <div class="campo">
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+      </div>
+      <div class="campo">
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+
+      <button id="btn-entrar" class="btn" type="submit">Entrar</button>
+    </form>
   </main>
 
   <script src="js/api.js"></script>
