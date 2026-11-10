@@ -7,72 +7,63 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar">
-      <div class="marca">
-        MueblExpress
-        <span class="submarca">Panel de Vendedor</span>
-      </div>
-
-      <nav aria-label="Navegación principal">
-        <a href="dashboard.html">Resumen</a>
-        <a href="productos.html" aria-current="page">Inventario y Productos</a>
-        <a href="ventas.html">Ventas y Facturas</a>
-      </nav>
-
-      <div class="usuario-info" id="info-vendedor">Vendedor</div>
+  <header class="topbar">
+    <a class="logo" href="dashboard.html">MueblExpress <small>Panel de Vendedor</small></a>
+    <div class="topbar-der">
+      <span class="usuario-info" id="info-vendedor">Vendedor</span>
       <button type="button" id="btn-salir" class="btn btn-secundario">Cerrar sesión</button>
-    </aside>
+    </div>
+  </header>
 
-    <main class="contenido">
-      <header>
-        <div>
-          <h1>Catálogo y Control de Stock</h1>
-          <p>Registra nuevos muebles, actualiza precios y ajusta las existencias disponibles.</p>
-        </div>
-        <button type="button" id="btn-nuevo-producto" class="btn">+ Registrar Mueble</button>
-      </header>
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="dashboard.html">Resumen</a>
+    <a href="productos.html" aria-current="page">Inventario y Productos</a>
+    <a href="ventas.html">Ventas y Facturas</a>
+  </nav>
 
-      <div id="aviso-productos" class="aviso" role="status" hidden></div>
+  <section class="banner banner--inventario">
+    <h1>Catálogo y Control de Stock</h1>
+    <p>Registra nuevos muebles, actualiza precios y ajusta las existencias.</p>
+  </section>
 
-      <section class="barra-acciones" aria-label="Filtros de productos">
-        <div class="filtros">
-          <label for="filtro-categoria">Categoría:</label>
-          <select id="filtro-categoria">
-            <option value="">Todas las categorías</option>
-            <option value="Comedor">Comedor</option>
-            <option value="Sala">Sala</option>
-            <option value="Dormitorio">Dormitorio</option>
-            <option value="Patio">Patio</option>
-          </select>
+  <main class="pagina">
+    <div class="cabecera-pagina">
+      <button type="button" id="btn-nuevo-producto" class="btn">+ Registrar Mueble</button>
+    </div>
 
-          <input type="search" id="filtro-busqueda" placeholder="Buscar por nombre o descripción...">
-        </div>
-        <button type="button" id="btn-recargar-productos" class="btn btn-secundario btn-pequeno">Actualizar lista</button>
-      </section>
+    <div id="aviso-productos" class="aviso" role="status" hidden></div>
 
-      <div class="tabla-contenedor">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Categoría</th>
-              <th>Nombre</th>
-              <th>Descripción</th>
-              <th>Precio</th>
-              <th>Stock</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="tabla-productos">
-            <tr>
-              <td colspan="7">Cargando productos...</td>
-            </tr>
-          </tbody>
-        </table>
+    <section class="barra-acciones" aria-label="Filtros de productos">
+      <div class="filtros">
+        <label for="filtro-categoria">Categoría:</label>
+        <select id="filtro-categoria">
+          <option value="">Todas las categorías</option>
+          <option value="Comedor">Comedor</option>
+          <option value="Sala">Sala</option>
+          <option value="Dormitorio">Dormitorio</option>
+          <option value="Patio">Patio</option>
+        </select>
+
+        <input type="search" id="filtro-busqueda" placeholder="Buscar por nombre o descripción...">
       </div>
-    </main>
-  </div>
+      <button type="button" id="btn-recargar-productos" class="btn btn-secundario btn-pequeno">Actualizar lista</button>
+    </section>
+
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Categoría</th><th>Nombre</th><th>Descripción</th><th>Precio</th><th>Stock</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-productos">
+          <tr><td colspan="7">Cargando productos...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">MueblExpress © 2026 · Panel de vendedor</footer>
 
   <!-- Modal Crear / Editar Producto -->
   <div id="modal-producto" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-producto" hidden>
