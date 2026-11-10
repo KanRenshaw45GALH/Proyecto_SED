@@ -1492,3 +1492,133 @@ button {
         grid-template-columns: 1fr;
     }
 }
+
+
+
+/* =====================================
+   CUENTA DEL COMPRADOR EN NAVBAR
+===================================== */
+
+#nav-cuenta-contenedor {
+    position: relative;
+}
+
+.nav-cuenta {
+    position: relative;
+}
+
+.nav-usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border: 1px solid #d8dfdf;
+    border-radius: 8px;
+    color: #1b7f74;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+}
+
+.nav-usuario::-webkit-details-marker {
+    display: none;
+}
+
+.nav-usuario svg {
+    width: 19px;
+    height: 19px;
+}
+
+.nav-cuenta-flecha {
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+}
+
+.nav-cuenta[open] .nav-cuenta-flecha {
+    transform: rotate(180deg);
+}
+
+.nav-usuario:hover {
+    background: #f1f8f6;
+}
+
+.nav-cuenta-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1000;
+    width: 230px;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #e3e9e8;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.nav-cuenta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    border-bottom: 1px solid #edf0f0;
+}
+
+.nav-cuenta-info strong {
+    color: #1b7f74;
+    font-size: 0.95rem;
+}
+
+.nav-cuenta-info small {
+    color: #78909c;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+.nav-cerrar-sesion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #d9573b;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nav-cerrar-sesion svg {
+    width: 18px;
+    height: 18px;
+}
+
+.nav-cerrar-sesion:hover {
+    background: #fff0ed;
+}
+
+@media (max-width: 850px) {
+    .nav-acciones {
+        gap: 10px;
+    }
+
+    .nav-cuenta-menu {
+        right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-usuario {
+        padding: 8px;
+        gap: 5px;
+        font-size: 0.85rem;
+    }
+
+    .nav-cuenta-menu {
+        width: 210px;
+    }
+}
