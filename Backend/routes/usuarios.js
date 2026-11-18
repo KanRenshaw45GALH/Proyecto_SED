@@ -8,7 +8,8 @@ const {
     cerrarSesion,
     obtenerPerfil,
     listarUsuarios,
-    eliminarUsuario
+    eliminarUsuario,
+    actualizarRolUsuario
 } = require('../controllers/usuariosController');
 
 //POST/api/usuarios/registrar 
@@ -25,6 +26,8 @@ router.get('/perfil', obtenerPerfil);
 router.get('/', listarUsuarios);
 //DELETE/api/usuarios/eliminar
 router.delete('/:id', eliminarUsuario);
+// PATCH /api/usuarios/:id/rol
+router.patch('/:id/rol', actualizarRolUsuario);
 
 
 module.exports = router;

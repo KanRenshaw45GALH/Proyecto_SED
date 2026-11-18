@@ -256,53 +256,242 @@ const obtenerPerfil = async (req, res) => {
 
 
 //Listar usuarios
-const listarUsuarios = async(req, res) => {
-    try{
+const listarUsuarios = async (req, res) => {
+    try {
         const pool = await poolPromise;
+        const administrador = await verificarAdministrador(
+            req,
+            res,
+            pool
+        );
 
+        if (!administrador) return;
         const resultado = await pool.request()
-            .execute('sp_ListarUsuarios');  
-
+            .execute('sp_ListarUsuarios');
         res.status(200).json({
-            mensaje: 'Usuarios listados exitosamente',
+            mensaje: 'Usuarios listados exitosamente.',
             cantidad: resultado.recordset.length,
             usuarios: resultado.recordset
         });
 
-    } catch(error){
-        console.error('No se pudo listar a los usuarios', error)
+    } catch (error) {
+        console.error('No se pudo listar a los usuarios:', error);
         res.status(500).json({
-            mensaje: 'Error al mostrar a los usuarios'
+            mensaje: 'Error al mostrar a los usuarios.'
+        });
+    }
+};
+
+// Actualizar el rol de un usuario.
+const actualizarRolUsuario = async (req, res) => {
+    try {
+        const pool = await poolPromise;
+        const administrador = await verificarAdministrador(
+            req,
+            res,
+            pool
+        );
+
+        if (!administrador) return;
+        const id = Number(req.params.id);
+        const { nuevoRol } = req.body;
+        const rolesPermitidos = [
+            'Comprador',
+            'Vendedor',
+            'Administrador'
+        ];
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({
+                mensaje: 'El identificador del usuario no es válido.'
+            });
+        }
+        if (!rolesPermitidos.includes(nuevoRol)) {
+            return res.status(400).json({
+                mensaje: 'El rol seleccionado no es válido.'
+            });
+        }
+        if (id === administrador) {
+            return res.status(400).json({
+                mensaje: 'No puedes modificar tu propio rol.'
+            });
+        }
+
+        // Consultar el usuario que se desea modificar.
+        const usuarioActual = await pool.request()
+            .input('ID_Usuario', sql.Int, id)
+            .query(`
+                SELECT Rol, Estado
+                FROM Usuarios
+                WHERE ID_Usuario = @ID_Usuario;
+            `);
+        if (
+            usuarioActual.recordset.length === 0 ||
+            !usuarioActual.recordset[0].Estado
+        ) {
+            return res.status(404).json({
+                mensaje: 'El usuario no existe o está desactivado.'
+            });
+        }
+        if (
+            usuarioActual.recordset[0].Rol === 'Administrador' &&
+            nuevoRol !== 'Administrador'
+        ) {
+            const cantidadAdmins = await pool.request().query(`
+                SELECT COUNT(*) AS Total
+                FROM Usuarios
+                WHERE Rol = 'Administrador'
+                  AND Estado = 1;
+            `);
+            if (cantidadAdmins.recordset[0].Total <= 1) {
+                return res.status(400).json({
+                    mensaje: 'No puedes quitar el rol al último administrador activo.'
+                });
+            }
+        }
+
+        const resultado = await pool.request()
+            .input('ID_Usuario', sql.Int, id)
+            .input('NuevoRol', sql.VarChar(15), nuevoRol)
+            .execute('sp_ActualizarRolUsuario');
+        res.status(200).json({
+            mensaje: 'Rol actualizado correctamente.',
+            usuario: resultado.recordset[0]
+        });
+
+    } catch (error) {
+        console.error('Error al actualizar el rol:', error);
+        res.status(500).json({
+            mensaje: 'No se pudo actualizar el rol del usuario.'
         });
     }
 };
 
 //Eliminar usuario
-const eliminarUsuario = async(req, res) => {
-    try{
+const eliminarUsuario = async (req, res) => {
+    try {
         const pool = await poolPromise;
+        const administrador = await verificarAdministrador(
+            req,
+            res,
+            pool
+        );
+
+        if (!administrador) return;
         const id = Number(req.params.id);
-        
+        const { password } = req.body;
         if (!Number.isInteger(id) || id <= 0) {
             return res.status(400).json({
-                mensaje: 'El identificador del usuario no es valido'
+                mensaje: 'El identificador del usuario no es válido.'
             });
+        }
+        if (id === administrador) {
+            return res.status(400).json({
+                mensaje: 'No puedes desactivar tu propia cuenta.'
+            });
+        }
+        if (typeof password !== 'string' || !password) {
+            return res.status(400).json({
+                mensaje: 'Debes ingresar tu contraseña de administrador.'
+            });
+        }
+
+        const datosAdministrador = await pool.request()
+            .input('ID_Usuario', sql.Int, administrador)
+            .query(`
+                SELECT Password
+                FROM Usuarios
+                WHERE ID_Usuario = @ID_Usuario
+                  AND Estado = 1
+                  AND Rol = 'Administrador';
+            `);
+        if (datosAdministrador.recordset.length === 0) {
+            return res.status(403).json({
+                mensaje: 'No se pudo verificar al administrador.'
+            });
+        }
+
+        const passwordValida = await bcrypt.compare(
+            password,
+            datosAdministrador.recordset[0].Password
+        );
+        if (!passwordValida) {
+            return res.status(401).json({
+                mensaje: 'La contraseña del administrador es incorrecta.'
+            });
+        }
+
+        const usuarioObjetivo = await pool.request()
+            .input('ID_Usuario', sql.Int, id)
+            .query(`
+                SELECT Rol, Estado
+                FROM Usuarios
+                WHERE ID_Usuario = @ID_Usuario;
+            `);
+        if (
+            usuarioObjetivo.recordset.length === 0 ||
+            !usuarioObjetivo.recordset[0].Estado
+        ) {
+            return res.status(404).json({
+                mensaje: 'El usuario no existe o ya está desactivado.'
+            });
+        }
+        if (usuarioObjetivo.recordset[0].Rol === 'Administrador') {
+            const cantidadAdmins = await pool.request().query(`
+                SELECT COUNT(*) AS Total
+                FROM Usuarios
+                WHERE Rol = 'Administrador'
+                  AND Estado = 1;
+            `);
+            if (cantidadAdmins.recordset[0].Total <= 1) {
+                return res.status(400).json({
+                    mensaje: 'No puedes desactivar al último administrador activo.'
+                });
+            }
         }
         const resultado = await pool.request()
             .input('ID_Usuario', sql.Int, id)
             .execute('sp_EliminarUsuario');
-
         res.status(200).json({
-            mensaje: 'Usuario desactivado exitosamente',
-            usuario: resultado.recordset[0]
+            mensaje: 'Usuario desactivado exitosamente.',
+            usuario: resultado.recordset?.[0] || null
         });
 
     } catch (error) {
         console.error('No se pudo desactivar al usuario:', error);
         res.status(500).json({
-            mensaje: 'Error al desactivar al usuario'
+            mensaje: 'Error al desactivar al usuario.'
         });
     }
+};
+
+// Verificar que el usuario de la sesión sea un administrador activo.
+const verificarAdministrador = async (req, res, pool) => {
+    if (!req.session.usuario) {
+        res.status(401).json({
+            mensaje: 'Debes iniciar sesión.'
+        });
+        return null;
+    }
+
+    const idAdministrador = req.session.usuario.ID_Usuario;
+    const resultado = await pool.request()
+        .input('ID_Usuario', sql.Int, idAdministrador)
+        .query(`
+            SELECT Rol, Estado
+            FROM Usuarios
+            WHERE ID_Usuario = @ID_Usuario;
+        `);
+
+    const administrador = resultado.recordset[0];
+    if (!administrador || !administrador.Estado ||
+        administrador.Rol !== 'Administrador') {
+        res.status(403).json({
+            mensaje: 'No tienes permisos para realizar esta operación.'
+        });
+        return null;
+    }
+    return idAdministrador;
 };
 
 
@@ -313,5 +502,6 @@ module.exports = {
     cerrarSesion,
     obtenerPerfil,
     listarUsuarios,
-    eliminarUsuario
+    eliminarUsuario,
+    actualizarRolUsuario
 };

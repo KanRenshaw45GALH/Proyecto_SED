@@ -644,6 +644,54 @@ END;
 GO
 
 
+
+/** Procedimiento para actualizar el rol de un usuario **/
+CREATE OR ALTER PROCEDURE sp_ActualizarRolUsuario
+    @ID_Usuario INT,
+    @NuevoRol VARCHAR(15)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF @NuevoRol NOT IN (
+        'Comprador',
+        'Vendedor',
+        'Administrador'
+    )
+    BEGIN
+        THROW 50014, 'El rol seleccionado no es válido.', 1;
+    END;
+
+    -- Verificar que el usuario exista y esté activo.
+    IF NOT EXISTS (
+        SELECT 1
+        FROM Usuarios
+        WHERE ID_Usuario = @ID_Usuario
+          AND Estado = 1
+    )
+    BEGIN
+        THROW 50015, 'El usuario no existe o está desactivado.', 1;
+    END;
+
+    -- Actualizar el rol.
+    UPDATE Usuarios
+    SET Rol = @NuevoRol
+    WHERE ID_Usuario = @ID_Usuario
+      AND Estado = 1;
+
+    SELECT
+        ID_Usuario,
+        Nombre,
+        Apellido,
+        Email,
+        Rol,
+        Estado
+    FROM Usuarios
+    WHERE ID_Usuario = @ID_Usuario;
+END;
+GO
+
+
+
 /**Verificando los Procedimientos**/
 SELECT
     name AS Procedimiento,

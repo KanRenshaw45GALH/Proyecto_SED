@@ -54,5 +54,5 @@ const Api = {
     post:  (ruta, cuerpo) => peticion(ruta, 'POST', cuerpo),
     put:   (ruta, cuerpo) => peticion(ruta, 'PUT', cuerpo),
     patch: (ruta, cuerpo) => peticion(ruta, 'PATCH', cuerpo),
-    del:   (ruta)         => peticion(ruta, 'DELETE')
+    del:   (ruta, cuerpo) => peticion(ruta, 'DELETE', cuerpo)
 };

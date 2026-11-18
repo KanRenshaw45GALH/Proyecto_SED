@@ -12,11 +12,12 @@
     <header id="navbar"></header>
 
     <main class="usuarios-admin">
+
         <section class="usuarios-encabezado">
             <div>
                 <span class="usuarios-etiqueta">ADMINISTRACIÓN</span>
                 <h1>Gestión de usuarios</h1>
-                <p>Consulta los usuarios registrados en MueblExpress.</p>
+                <p>Consulta y administra los usuarios registrados en MueblExpress.</p>
             </div>
 
             <button id="btn-actualizar-usuarios" type="button">
@@ -47,6 +48,7 @@
         </section>
 
         <section class="usuarios-tabla-contenedor">
+
             <div class="usuarios-tabla-encabezado">
                 <h2>Usuarios registrados</h2>
 
@@ -70,15 +72,127 @@
                             <th>Correo electrónico</th>
                             <th>Teléfono</th>
                             <th>Rol</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
 
-                    <tbody id="tabla-usuarios-body">
-                    </tbody>
+                    <tbody id="tabla-usuarios-body"></tbody>
                 </table>
             </div>
+
         </section>
     </main>
+
+    <!-- Ventana para cambiar el rol -->
+    <div id="modal-rol" class="modal-usuario" hidden>
+        <div class="modal-usuario-contenido">
+
+            <button
+                type="button"
+                class="modal-cerrar"
+                id="cerrar-modal-rol"
+                aria-label="Cerrar">
+                &times;
+            </button>
+
+            <span class="modal-etiqueta">GESTIÓN DE PERMISOS</span>
+            <h2>Modificar rol</h2>
+
+            <p id="nombre-usuario-rol" class="modal-descripcion"></p>
+
+            <form id="form-rol">
+
+                <input type="hidden" id="id-usuario-rol">
+
+                <label for="nuevo-rol">Selecciona el nuevo rol</label>
+
+                <select id="nuevo-rol" required>
+                    <option value="Comprador">Comprador</option>
+                    <option value="Vendedor">Vendedor</option>
+                    <option value="Administrador">Administrador</option>
+                </select>
+
+                <div id="aviso-rol" class="modal-aviso" hidden></div>
+
+                <div class="modal-acciones">
+                    <button
+                        type="button"
+                        class="btn-modal btn-cancelar"
+                        id="cancelar-modal-rol">
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-modal btn-confirmar">
+                        Guardar cambios
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Ventana para confirmar la desactivación -->
+    <div id="modal-eliminar" class="modal-usuario" hidden>
+        <div class="modal-usuario-contenido modal-eliminar-contenido">
+
+            <button
+                type="button"
+                class="modal-cerrar"
+                id="cerrar-modal-eliminar"
+                aria-label="Cerrar">
+                &times;
+            </button>
+
+            <span class="modal-etiqueta modal-etiqueta-peligro">
+                CONFIRMACIÓN DE SEGURIDAD
+            </span>
+
+            <h2>Desactivar usuario</h2>
+
+            <p id="nombre-usuario-eliminar" class="modal-descripcion"></p>
+
+            <p class="texto-seguridad">
+                Para confirmar esta operación, ingresa tu contraseña de administrador.
+            </p>
+
+            <form id="form-eliminar">
+
+                <input type="hidden" id="id-usuario-eliminar">
+
+                <label for="password-administrador">
+                    Contraseña de administrador
+                </label>
+
+                <input
+                    type="password"
+                    id="password-administrador"
+                    placeholder="Ingresa tu contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <div id="aviso-eliminar" class="modal-aviso" hidden></div>
+
+                <div class="modal-acciones">
+                    <button
+                        type="button"
+                        class="btn-modal btn-cancelar"
+                        id="cancelar-modal-eliminar">
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-modal btn-peligro">
+                        Confirmar desactivación
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
 
     <script src="js/api.js"></script>
     <script src="js/Navbar.js"></script>

@@ -388,3 +388,236 @@ tr:last-child td { border-bottom: 0; }
         box-sizing: border-box;
     }
 }
+
+
+
+/* =========================================
+   ACCIONES DE LA TABLA DE USUARIOS
+========================================= */
+
+.acciones-usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 205px;
+}
+
+.btn-usuario {
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-editar-rol {
+    background: white;
+    border-color: #1b7f74;
+    color: #1b7f74;
+}
+
+.btn-editar-rol:hover {
+    background: #1b7f74;
+    color: white;
+}
+
+.btn-eliminar-usuario {
+    background: #df553d;
+    color: white;
+}
+
+.btn-eliminar-usuario:hover {
+    background: #b83d2b;
+}
+
+.btn-usuario:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* =========================================
+   VENTANAS EMERGENTES
+========================================= */
+
+.modal-usuario {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 30, 30, 0.65);
+    backdrop-filter: blur(3px);
+}
+.modal-usuario[hidden] {
+    display: none;
+}
+.modal-usuario-contenido {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    animation: aparecerModal 0.2s ease;
+}
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.modal-cerrar {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: transparent;
+    color: #607d8b;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+.modal-cerrar:hover {
+    color: #df553d;
+}
+.modal-etiqueta {
+    color: #1b7f74;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+.modal-etiqueta-peligro {
+    color: #df553d;
+}
+.modal-usuario-contenido h2 {
+    margin: 10px 0;
+    color: #263238;
+    font-size: 1.5rem;
+}
+.modal-descripcion {
+    margin: 0 0 22px;
+    color: #607d8b;
+    line-height: 1.5;
+}
+.texto-seguridad {
+    margin: 0 0 20px;
+    padding: 12px;
+    border-left: 3px solid #df553d;
+    background: #fff3f0;
+    color: #7b3b30;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* =========================================
+   FORMULARIOS DE LOS MODALES
+========================================= */
+.modal-usuario-contenido form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.modal-usuario-contenido label {
+    color: #37474f;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+.modal-usuario-contenido select,
+.modal-usuario-contenido input[type="password"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d8dfdf;
+    border-radius: 7px;
+    background: white;
+    color: #263238;
+    font-size: 0.95rem;
+    outline: none;
+}
+.modal-usuario-contenido select:focus,
+.modal-usuario-contenido input:focus {
+    border-color: #1b7f74;
+    box-shadow: 0 0 0 3px rgba(27, 127, 116, 0.12);
+}
+.modal-aviso {
+    padding: 11px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+.modal-aviso-error {
+    background: #fde9e6;
+    color: #a52e20;
+}
+.modal-aviso-ok {
+    background: #e0f2ec;
+    color: #176b54;
+}
+
+
+.modal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+.btn-modal {
+    padding: 11px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.btn-modal:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+.btn-cancelar {
+    background: #edf1f1;
+    color: #455a64;
+}
+.btn-cancelar:hover {
+    background: #dce4e4;
+}
+.btn-confirmar {
+    background: #1b7f74;
+    color: white;
+}
+.btn-confirmar:hover {
+    background: #145f58;
+}
+.btn-peligro {
+    background: #df553d;
+    color: white;
+}
+.btn-peligro:hover {
+    background: #b83d2b;
+}
+
+@media (max-width: 600px) {
+    .modal-usuario-contenido {
+        padding: 25px 20px;
+    }
+    .modal-acciones {
+        flex-direction: column-reverse;
+    }
+    .btn-modal {
+        width: 100%;
+    }
+    .acciones-usuario {
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 120px;
+    }
+}
