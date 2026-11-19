@@ -173,7 +173,7 @@ GO
 
 
 /**Procedimiento para Consultar Facturas**/
-CREATE OR ALTER PROCEDURE sp_ConsultarFactura
+ALTER PROCEDURE sp_ConsultarFactura
     @Factura_Codigo INT
 AS
 BEGIN
@@ -193,6 +193,7 @@ BEGIN
         V.Fecha_Compra,
         U.Nombre AS Comprador,
         U.Apellido,
+        U.Email AS Email,
         P.Nombre AS Producto,
         P.Categoria,
         D.Cantidad,

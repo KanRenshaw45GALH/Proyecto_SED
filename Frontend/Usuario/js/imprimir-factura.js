@@ -1,4 +1,3 @@
-
 const contenedorFactura = document.getElementById('contenedorFactura');
 const mensajeFactura = document.getElementById('mensajeFactura');
 const btnImprimir = document.getElementById('btnImprimir');
@@ -53,7 +52,7 @@ async function cargarFactura() {
         }
 
         const respuesta = await Api.get(
-            `/ventas/mi-factura/${encodeURIComponent(codigoFactura)}`
+            `/ventas/factura/${encodeURIComponent(codigoFactura)}`
         );
 
         if (!respuesta.factura || respuesta.factura.length === 0) {
