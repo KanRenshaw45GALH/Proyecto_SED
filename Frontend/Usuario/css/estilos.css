@@ -2199,3 +2199,37 @@ button {
 .nav-cerrar-sesion:hover {
     background: #fff0ed;
 }
+
+/* Botón regresar en catálogo */
+.catalogo-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 8px 0 14px;
+}
+
+.catalogo-cabecera .titulo {
+    margin: 0;
+}
+
+.btn-regresar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid var(--teal);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--teal);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-regresar:hover {
+    background: var(--teal);
+    color: #fff;
+}
