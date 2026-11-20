@@ -57,3 +57,5 @@ const Carrito = (function () {
   emitir('carrito:cambio', { cantidad: cantidad() }); // pinta el contador al cargar
   return api;
 })();
+
+//sqlcmd -S 192.168.56.1,1433 \

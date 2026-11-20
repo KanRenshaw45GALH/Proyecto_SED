@@ -29,3 +29,5 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') CarritoPanel.cerrar(); });
   window.addEventListener('storage', (e) => { if (e.key === CLAVE_CARRITO) Carrito.recargar(); });
 })();
+
+//SELECT TOP 10 * FROM dbo.Usuarios;

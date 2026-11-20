@@ -120,3 +120,5 @@ async function cargarFacturas() {
 
 // Inicializar historial
 cargarFacturas();
+
+//sqlcmd -S 192.168.56.1,1433 \

@@ -163,3 +163,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
+
+//SELECT TOP 10 * FROM dbo.Usuarios;

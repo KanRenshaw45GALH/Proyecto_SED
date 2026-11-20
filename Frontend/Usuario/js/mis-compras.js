@@ -136,3 +136,5 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
 });
+
+//ping -c 4 192.168.56.1

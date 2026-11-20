@@ -323,3 +323,5 @@ document.addEventListener('carrito:cambio', mostrarProductos);
 
 mostrarProductos();
 mostrarDatosPago();
+
+//sqlcmd -S 192.168.56.1,1433 \

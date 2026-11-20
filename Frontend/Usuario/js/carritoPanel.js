@@ -81,3 +81,5 @@ const CarritoPanel = (function () {
   render();
   return { abrir, cerrar };
 })();
+
+//-C

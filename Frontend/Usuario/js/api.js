@@ -25,6 +25,8 @@ async function peticion(ruta, metodo = 'GET', cuerpo) {
   return datos;
 }
 
+//ping -c 4 192.168.56.1
+
 const Api = {
   get:   (ruta)         => peticion(ruta, 'GET'),
   post:  (ruta, cuerpo) => peticion(ruta, 'POST', cuerpo),
