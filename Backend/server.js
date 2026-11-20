@@ -49,6 +49,8 @@ app.use('/api/usuarios', usuariosRoutes);
 app.use('/api/ventas', ventasRoutes);
 // Archivos estáticos del frontend.
 app.use(express.static(path.join(__dirname, '..', 'Frontend')));
+// Redirigir la pagina principal hacia la tienda.
+app.get('/', (req, res) => {    res.redirect('/Usuario/');});
 // Verificar funcionamiento del servidor.
 app.get('/api/health', (req, res) => {
     res.status(200).json({

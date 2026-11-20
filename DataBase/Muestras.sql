@@ -56,7 +56,7 @@ VALUES
     '2007-05-15',
     '76543210',
     'carlos@gmail.com',
-    'HASH_DE_PRUEBA_001',
+    'TU_CONTRASEÑA',
     'Comprador'
 ),
 (
@@ -65,7 +65,7 @@ VALUES
     '1998-08-20',
     '76543211',
     'maria@gmail.com',
-    'REEMPLAZAR_POR_HASH_BCRYPT_DE_MARIA',
+    'VendedorMuebl2026*',
     'Vendedor'
 ),
 (
@@ -74,7 +74,7 @@ VALUES
     '1985-03-10',
     '76543212',
     'roberto@gmail.com',
-    'REEMPLAZAR_POR_HASH_BCRYPT_DE_ROBERTO',
+    'AdminMueblExpress2026*',
     'Administrador'
 ),
 (
@@ -83,7 +83,7 @@ VALUES
     '2000-05-15',
     '70000000',
     'pedro@prueba.com',
-    'HASH_DE_PRUEBA',
+    'CONTRASENCILLA*',
     'Comprador'
 );
 GO
@@ -124,83 +124,3 @@ WHERE ID_Venta = 1;
 EXEC sp_ConsultarFacturaUsuario
     @Factura_Codigo = 1,
     @ID_Usuario = 4;
-
-
-
-/**TODO LO DE ABAJO SE BORRA*/
-
-
-SELECT
-    V.Factura_Codigo,
-    V.ID_Usuario,
-    U.Nombre,
-    U.Apellido,
-    V.Monto_Total
-FROM Ventas V
-INNER JOIN Usuarios U
-    ON V.ID_Usuario = U.ID_Usuario
-ORDER BY V.Factura_Codigo;
-
-
-SELECT
-    ID_Usuario,
-    Nombre,
-    Apellido,
-    Email,
-    Rol,
-    Estado
-FROM Usuarios
-WHERE Email = 'mario@gmail.com';
-
-
-
-EXEC sp_helptext 'sp_CrearVenta';
-EXEC sp_helptext 'sp_ConfirmarPago';
-EXEC sp_help 'Ventas';
-EXEC sp_help 'Detalle_Venta';
-
-
-
-
-SELECT
-    ID_Producto,
-    Nombre,
-    Precio,
-    Stock,
-    Estado
-FROM Productos
-WHERE Estado = 1
-  AND Stock > 0
-ORDER BY ID_Producto;
-
-EXEC sp_CrearVenta @ID_Usuario = 8;
-EXEC sp_AgregarDetalleVenta
-    @ID_Venta = 7,
-    @ID_Producto = 10,
-    @Cantidad = 1;
-
-SELECT
-    V.ID_Venta,
-    V.Factura_Codigo,
-    V.ID_Usuario,
-    V.Monto_Total,
-    V.Estado_Pago,
-    D.ID_Producto,
-    D.Cantidad,
-    D.Precio_Unitario,
-    D.Subtotal
-FROM Ventas V
-INNER JOIN Detalle_Venta D
-    ON V.ID_Venta = D.ID_Venta
-WHERE V.ID_Venta = 7;
-
-EXEC sp_ConfirmarPago
-    @ID_Venta = 7,
-    @Metodo_Pago = 'Tarjeta';
-
-
-SELECT *
-FROM Ventas
-WHERE ID_Venta = 7;
-
-EXEC sp_helptext 'sp_ConsultarFactura';

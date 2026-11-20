@@ -44,3 +44,19 @@ CREATE TABLE Detalle_Venta(
 	Precio_Unitario DECIMAL(8,2) NOT NULL CHECK(Precio_Unitario >= 0),
     Subtotal AS (Cantidad * Precio_Unitario) PERSISTED
 );
+
+
+/**USUARIO DE DB
+USE master;
+
+CREATE LOGIN mueblexpress
+WITH PASSWORD = 'mueblExpress2026*';
+
+USE MueblExpress;
+CREATE USER mueblexpress FOR LOGIN mueblexpress;
+
+ALTER ROLE db_datareader ADD MEMBER mueblexpress;
+ALTER ROLE db_datawriter ADD MEMBER mueblexpress;
+GRANT EXECUTE TO mueblexpress;
+
+*/
