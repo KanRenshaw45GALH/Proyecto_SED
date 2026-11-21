@@ -9,14 +9,14 @@ const carpetaImagenes = path.join(
     '..',
     '..',
     'Frontend',
-    'imagenes',
-    'productos'
+    'Imagenes',
+    'Productos'
 );
 
 // Obtener la ruta relativa de una imagen.
 const obtenerRutaImagen = (nombreArchivo) => {
     return nombreArchivo
-        ? `/imagenes/productos/${nombreArchivo}`
+        ? `/Imagenes/Productos/${nombreArchivo}`
         : null;
 };
 

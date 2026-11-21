@@ -59,7 +59,7 @@ services:
     ports:
       - "3126:3126"
     volumes:
-      - product_images:/Frontend/imagenes/productos
+      - product_images:/Frontend/Imagenes/Productos
     depends_on:
       db-init:
         condition: service_completed_successfully

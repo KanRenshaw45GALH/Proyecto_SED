@@ -19,7 +19,7 @@ COPY Frontend/ /Frontend/
 COPY DataBase/docker-init/ /DataBase/docker-init/
 
 # Preparar permisos y directorios
-RUN mkdir -p /Frontend/imagenes/productos \
+RUN mkdir -p /Frontend/Imagenes/Productos \
     && chown -R node:node /app /Frontend
 
 USER node

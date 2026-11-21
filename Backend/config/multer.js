@@ -7,8 +7,8 @@ const rutaImagenes = path.join(
     '..',
     '..',
     'Frontend',
-    'imagenes',
-    'productos'
+    'Imagenes',
+    'Productos'
 );
 
 // Configuración del almacenamiento.
