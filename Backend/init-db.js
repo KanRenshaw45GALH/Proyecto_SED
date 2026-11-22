@@ -81,20 +81,28 @@ async function configurarUsuario(poolMaster) {
 
     // Escapar identificadores y cadenas SQL
     const usuarioSQL = `[${usuario.replace(/]/g, ']]')}]`;
+    const nombreSQL = usuario.replace(/'/g, "''");
     const passwordSQL = password.replace(/'/g, "''");
 
-    const crearLogin = `
-        IF SUSER_ID(N'${usuario.replace(/'/g, "''")}') IS NULL
+    // Crear el login si no existe o actualizar su contraseña
+    const configurarLogin = `
+        IF SUSER_ID(N'${nombreSQL}') IS NULL
         BEGIN
             CREATE LOGIN ${usuarioSQL}
+            WITH PASSWORD = N'${passwordSQL}';
+        END
+        ELSE
+        BEGIN
+            ALTER LOGIN ${usuarioSQL}
             WITH PASSWORD = N'${passwordSQL}';
         END;
     `;
 
-    await poolMaster.request().batch(crearLogin);
+    await poolMaster.request().batch(configurarLogin);
 
-    console.log('Login de aplicacion verificado.');
+    console.log('Login de aplicacion sincronizado con .env.docker.');
 }
+
 
 // Asignar permisos dentro de MueblExpress
 async function configurarPermisos(poolDB) {
