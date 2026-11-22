@@ -144,13 +144,14 @@ async function configurarPermisos(poolDB) {
     console.log('Permisos de aplicacion configurados.');
 }
 
+
 // Funcion principal
 async function inicializarBaseDatos() {
     let poolMaster;
     let poolDB;
 
     try {
-        // Intentar conectar con SQL Server
+        // 1. Intentar conectar con SQL Server
         console.log('Esperando a SQL Server...');
 
         for (let intento = 1; intento <= 30; intento++) {
@@ -171,13 +172,14 @@ async function inicializarBaseDatos() {
             }
         }
 
-        // Comprobar si la base de datos ya existe
+        // 2. Comprobar si la base de datos ya existe
         const resultado = await poolMaster.request().query(`
             SELECT DB_ID('MueblExpress') AS databaseId;
         `);
 
         const baseExiste = resultado.recordset[0].databaseId !== null;
 
+        // 3. Crear la base de datos si no existe
         if (!baseExiste) {
             console.log('Creando base de datos MueblExpress...');
 
@@ -188,20 +190,23 @@ async function inicializarBaseDatos() {
 
             console.log('Base de datos creada.');
         } else {
-            console.log('MueblExpress ya existe.');
+            console.log(
+                'La base de datos ya existe. Se conservan los datos actuales.'
+            );
         }
 
-        // Crear login de aplicacion
+        // 4. Crear o verificar el login de aplicacion
         await configurarUsuario(poolMaster);
 
-        // Conectar con la base de datos
+        // 5. Conectar con MueblExpress
         poolDB = await new sql.ConnectionPool({
             ...config,
             database: 'MueblExpress'
         }).connect();
 
-        
-        // Comprobar si la estructura de la base de datos existe
+        console.log('Conexion con MueblExpress establecida.');
+
+        // 6. Comprobar si la estructura existe
         const resultadoEsquema = await poolDB.request().query(`
             SELECT OBJECT_ID('dbo.Usuarios', 'U') AS tablaUsuarios;
         `);
@@ -209,9 +214,11 @@ async function inicializarBaseDatos() {
         const esquemaExiste =
             resultadoEsquema.recordset[0].tablaUsuarios !== null;
 
-        // Ejecutar estructura y datos si las tablas todavía no existen
+        // 7. Crear estructura y datos iniciales si no existen
         if (!esquemaExiste) {
-            console.log('La estructura no existe. Iniciando configuracion...');
+            console.log(
+                'La estructura no existe. Iniciando configuracion...'
+            );
 
             for (const archivo of scripts.slice(1)) {
                 await ejecutarScript(poolDB, archivo);
@@ -224,8 +231,13 @@ async function inicializarBaseDatos() {
             );
         }
 
+        // 8. Actualizar las rutas de las imagenes de los productos
+        await ejecutarScript(
+            poolDB,
+            '06-actualizar-imagenes.sql'
+        );
 
-        // Configurar permisos
+        // 9. Configurar permisos de la aplicacion
         await configurarPermisos(poolDB);
 
         console.log('----------------------------------');
@@ -238,6 +250,7 @@ async function inicializarBaseDatos() {
         process.exitCode = 1;
 
     } finally {
+        // 10. Cerrar las conexiones
         if (poolDB) {
             await poolDB.close();
         }
@@ -247,5 +260,6 @@ async function inicializarBaseDatos() {
         }
     }
 }
+
 
 inicializarBaseDatos();
