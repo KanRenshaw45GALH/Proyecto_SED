@@ -39,9 +39,6 @@ flowchart LR
         A[" Portal Administrador (/Administrador)"]
     end
 
-    subgraph VM[" VM Atacante (Red Host-Only 192.168.56.10)"]
-        SQLCMD[" Cliente sqlcmd"]
-    end
 
     subgraph DockerHost[" Host Docker (Puertos 3126 y 14330)"]
         subgraph RedDocker["Red Interna: muelexpress_network"]
@@ -58,7 +55,6 @@ flowchart LR
     INIT -->|"2. completed_successfully"| WEB
     WEB <-->|"TDS / mssql (Puerto 1433)\nUsuario: mueblexpress"| DB
     INIT -->|"Inicializa esquema, 18 SPs y semillas\nUsuario: sa"| DB
-    SQLCMD -.->|"Ataque directo TCP 192.168.56.1:14330\n(Puerto expuesto 14330:1433)"| DB
     WEB <--> VOL_IMG
     DB <--> VOL_SQL
 ```
@@ -159,7 +155,7 @@ Proyecto_SED/
 
 ---
 
-## 3. Guía de Instalación y Despliegue Paso a Paso
+## 3 Guía de Instalación y Despliegue Paso a Paso
 
 ### 3.1 Preparación de la Máquina Virtual y Dependencias Base
 
@@ -185,7 +181,7 @@ Si se crea el servidor desde cero en una máquina virtual Linux (Ubuntu Server /
 
 ---
 
-### 3.2 Opción A: Levantar los Servicios desde Windows (Docker Desktop)
+#### 3.2.1 Levantar los Servicios desde Windows (Docker Desktop)
 
 Abrir una terminal **PowerShell** en la carpeta `Proyecto_SED` con **Docker Desktop** activo:
 
@@ -215,7 +211,7 @@ Abrir una terminal **PowerShell** en la carpeta `Proyecto_SED` con **Docker Desk
 
 ---
 
-### 3.3 Opción B: Levantar los Servicios Dentro de la VM (`~/MueblExpress`)
+#### 3.2.2Levantar los Servicios Dentro de la VM (`~/MueblExpress`)
 
 Si se desea correr Docker directamente dentro de la máquina virtual importada desde el `.OVA`:
 
