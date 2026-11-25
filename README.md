@@ -59,7 +59,7 @@ flowchart LR
     DB <--> VOL_SQL
 ```
 
-### 2.3 Modelo de Base de Datos (`MueblExpress`)
+### 2.3 Modelo de Base de Datos 
 
 ```mermaid
 erDiagram
@@ -181,7 +181,7 @@ Si se crea el servidor desde cero en una máquina virtual Linux (Ubuntu Server /
 
 ---
 
-#### 3.2.1 Levantar los Servicios desde Windows (Docker Desktop)
+#### 3.2.1 Levantar los Servicios desde Windows
 
 Abrir una terminal **PowerShell** en la carpeta `Proyecto_SED` con **Docker Desktop** activo:
 
@@ -211,7 +211,7 @@ Abrir una terminal **PowerShell** en la carpeta `Proyecto_SED` con **Docker Desk
 
 ---
 
-#### 3.2.2Levantar los Servicios Dentro de la VM (`~/MueblExpress`)
+#### 3.2.2Levantar los Servicios Dentro de la VM 
 
 Si se desea correr Docker directamente dentro de la máquina virtual importada desde el `.OVA`:
 
@@ -253,7 +253,7 @@ Para la dinámica de ataque y defensa del laboratorio de seguridad, se implement
 
 ---
 
-### 5.1 Vulnerabilidad 1: IDOR (*Insecure Direct Object Reference*) en Consulta e Impresión de Facturas
+### 5.1 Vulnerabilidad 1
 
 * **Descripción:**
   Un comprador autenticado (o cualquier usuario que modifique el parámetro `?codigo=` en la URL) puede visualizar e imprimir las facturas de compra de **otros clientes**, accediendo a información sensible de terceros: nombre completo, correo electrónico, fecha de transacción, método de pago (`Tarjeta` o `Bitcoin`), productos adquiridos y monto total.
@@ -285,8 +285,7 @@ Para la dinámica de ataque y defensa del laboratorio de seguridad, se implement
 
 ---
 
-### 5.2 Vulnerabilidad 2: Exposición del Servidor SQL Server en Red (`14330`), Credenciales Expuestas y Pistas en Código Cliente
-
+### 5.2 Vulnerabilidad 2
 * **Descripción:**
   El motor de base de datos SQL Server se encuentra expuesto directamente hacia el exterior del contenedor en el puerto TCP **`14330`** (`0.0.0.0:14330->1433/tcp`), acompañado de credenciales de aplicación en texto plano y comentarios residuales ("pistas de conexión") en el código fuente del frontend. Esto permite que un atacante en la misma red (como la VM atacante en `192.168.56.10`) se conecte directamente al motor SQL Server mediante `sqlcmd` o **SSMS**, pudiendo leer (`SELECT`) y modificar (`INSERT`/`UPDATE`/`DELETE`) tablas como `dbo.Productos`, `dbo.Usuarios` y `dbo.Ventas`, o ejecutar procedimientos almacenados.
 * **Ubicación exacta en el código y servidor:**
