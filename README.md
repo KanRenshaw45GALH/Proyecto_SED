@@ -162,8 +162,9 @@ Proyecto_SED/
 Si se crea el servidor desde cero en una máquina virtual Linux (Ubuntu Server / Desktop 22.04+ en VirtualBox) o si se importa el appliance **`MueblExpress-VM-Actualizada.ova`**:
 
 1. **Configuración de Red de la VM en VirtualBox:**
-   * **Adaptador 1:** Red **Host-Only** (`192.168.56.x`, por defecto la VM toma `192.168.56.10` y el host Windows `192.168.56.1`).
-   * **Adaptador 2:** **NAT** (para salida a internet e instalación de paquetes como `mssql-tools18`).
+  - **Adaptador 1:** **Adaptador Puente (Bridged Adapter)** conectado a la interfaz **Ethernet** del laboratorio (proporciona conectividad directa dentro de la red local del laboratorio y salida a internet para instalación de paquetes como `mssql-tools18`).
+  
+  - **Dirección IP de acceso en el laboratorio:** `192.168.10.7` (asignada dentro del segmento de red del laboratorio).
    * **Credenciales del sistema operativo de la VM:** Usuario `usuario` / Contraseña `usuario`.
 2. **Instalación de paquetes y motor Docker (si se configura una VM limpia):**
    ```bash
@@ -216,13 +217,13 @@ Abrir una terminal **PowerShell** en la carpeta `Proyecto_SED` con **Docker Desk
 Si se desea correr Docker directamente dentro de la máquina virtual importada desde el `.OVA`:
 
 ```bash
-ssh usuario@192.168.56.10
+ssh usuario@192.168.10.7
 cd ~/MueblExpress
 docker compose --env-file .env.docker up -d
 docker compose --env-file .env.docker ps -a
 docker logs --tail 30 muelexpress_db_init
 ```
-*La aplicación quedará accesible en `http://192.168.56.10:3126`.*
+*La aplicación quedará accesible en `http://192.168.10.7:3126`.*
 
 ---
 
@@ -287,12 +288,12 @@ Para la dinámica de ataque y defensa del laboratorio de seguridad, se implement
 
 ### 5.2 Vulnerabilidad 2
 * **Descripción:**
-  El motor de base de datos SQL Server se encuentra expuesto directamente hacia el exterior del contenedor en el puerto TCP **`14330`** (`0.0.0.0:14330->1433/tcp`), acompañado de credenciales de aplicación en texto plano y comentarios residuales ("pistas de conexión") en el código fuente del frontend. Esto permite que un atacante en la misma red (como la VM atacante en `192.168.56.10`) se conecte directamente al motor SQL Server mediante `sqlcmd` o **SSMS**, pudiendo leer (`SELECT`) y modificar (`INSERT`/`UPDATE`/`DELETE`) tablas como `dbo.Productos`, `dbo.Usuarios` y `dbo.Ventas`, o ejecutar procedimientos almacenados.
+  El motor de base de datos SQL Server se encuentra expuesto directamente hacia el exterior del contenedor en el puerto TCP **`14330`** (`0.0.0.0:14330->1433/tcp`), acompañado de credenciales de aplicación en texto plano y comentarios residuales ("pistas de conexión") en el código fuente del frontend. Esto permite que un atacante en la misma red (como la VM atacante en `192.168.10.7`) se conecte directamente al motor SQL Server mediante `sqlcmd` o **SSMS**, pudiendo leer (`SELECT`) y modificar (`INSERT`/`UPDATE`/`DELETE`) tablas como `dbo.Productos`, `dbo.Usuarios` y `dbo.Ventas`, o ejecutar procedimientos almacenados.
 * **Ubicación exacta en el código y servidor:**
   1. **Exposición del puerto en Docker:** [docker-compose.yml](docker-compose.yml#L9-L10) (líneas 9–10, introducido en el commit `561b411`).
   2. **Credenciales en repositorio:** [.env.docker](.env.docker#L12-L21) (`DB_APP_USER=mueblexpress`, `DB_APP_PASSWORD=Express2026*`, `MSSQL_SA_PASSWORD=SAa1234/`).
   3. **Permisos amplios del usuario de BD:** [Backend/init-db.js](Backend/init-db.js#L106-L148) (asigna a `mueblexpress` los roles `db_datareader`, `db_datawriter` y `GRANT EXECUTE`).
-  4. **Pistas de conexión en el Frontend:** Comentarios inyectados al final de los archivos en `Frontend/Usuario/*.html` y `Frontend/Usuario/js/*.js` (commit `bc345b2`), tales como `//sqlcmd -S 192.168.56.1,1433 \`, `//-d MueblExpress \`, `//-C`, `//SELECT TOP 10 * FROM dbo.Usuarios;`.
+  4. **Pistas de conexión en el Frontend:** Comentarios inyectados al final de los archivos en `Frontend/Usuario/*.html` y `Frontend/Usuario/js/*.js` (commit `bc345b2`), tales como `//sqlcmd -S 192.168.10.7,1433 \`, `//-d MueblExpress \`, `//-C`, `//SELECT TOP 10 * FROM dbo.Usuarios;`.
 * **Cómo se introdujo:**
   En [docker-compose.yml](docker-compose.yml#L9-L10) se publicó el puerto del contenedor `sqlserver` hacia todas las interfaces del host en lugar de restringirlo a la red interna `muelexpress_network`:
   ```yaml
@@ -303,15 +304,15 @@ Para la dinámica de ataque y defensa del laboratorio de seguridad, se implement
       - "14330:1433"
   ```
 * **Procedimiento de reproducción (Prueba de ataque desde la VM por SSH):**
-  1. Acceder por SSH a la VM (`ssh usuario@192.168.56.10`, contraseña `usuario`).
-  2. Verificar que el puerto `14330` del host (`192.168.56.1`) está abierto:
+  1. Acceder por SSH a la VM (`ssh usuario@192.168.10.7`, contraseña `usuario`).
+  2. Verificar que el puerto `14330` del host (`192.168.10.7`) está abierto:
      ```bash
-     timeout 3 bash -c '</dev/tcp/192.168.56.1/14330' && echo "puerto abierto"
+     timeout 3 bash -c '</dev/tcp/192.168.10.7/14330' && echo "puerto abierto"
      ```
      *(Nota: Si el Firewall de Windows bloquea la conexión entrante en el laboratorio, habilitar temporalmente en PowerShell como Administrador: `New-NetFirewallRule -DisplayName "SQL 14330 Lab" -Direction Inbound -Protocol TCP -LocalPort 14330 -Action Allow -Profile Any`).*
   3. Conectarse directamente a la base de datos con `sqlcmd`:
      ```bash
-     sqlcmd -S 192.168.56.1,14330 -U mueblexpress -C -d MueblExpress
+     sqlcmd -S 192.168.10.7,14330 -U mueblexpress -C -d MueblExpress
      ```
      *(Contraseña: `Express2026*`)*
   4. Ejecutar consultas directas sobre las tablas del sistema:
