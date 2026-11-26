@@ -1,0 +1,400 @@
+.factura-contenedor {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.factura-acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.btn-volver {
+    color: var(--color-principal, #1b7f74);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-imprimir {
+    background: #1b7f74;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-imprimir:hover {
+    background: #14645c;
+}
+
+.factura-documento {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.factura-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    border-bottom: 2px solid #1b7f74;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+}
+
+.factura-superior h1 {
+    color: #1b7f74;
+    margin: 0 0 8px;
+}
+
+.factura-codigo {
+    color: #666;
+    font-weight: 600;
+}
+
+.factura-seccion {
+    margin-bottom: 30px;
+}
+
+.factura-seccion h2 {
+    font-size: 18px;
+    color: #1b7f74;
+    margin-bottom: 15px;
+}
+
+.factura-datos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.factura-dato {
+    background: #f7f1e6;
+    padding: 13px;
+    border-radius: 7px;
+}
+
+.factura-dato strong {
+    display: block;
+    color: #555;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.factura-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.factura-tabla th,
+.factura-tabla td {
+    padding: 13px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.factura-tabla th {
+    background: #1b7f74;
+    color: white;
+}
+
+.factura-tabla td:last-child,
+.factura-tabla th:last-child {
+    text-align: right;
+}
+
+.factura-total {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.factura-total div {
+    background: #f7f1e6;
+    padding: 18px 25px;
+    border-radius: 8px;
+    min-width: 230px;
+    text-align: right;
+}
+
+.factura-total strong {
+    color: #1b7f74;
+    font-size: 22px;
+}
+
+.factura-estado {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 13px;
+    background: #e0f2e9;
+    color: #237448;
+}
+
+.factura-cargando,
+.mensaje-factura {
+    text-align: center;
+    padding: 25px;
+    color: #666;
+}
+
+.factura-error {
+    color: #b42318;
+}
+
+@media (max-width: 650px) {
+    .factura-contenedor {
+        padding: 12px;
+    }
+
+    .factura-documento {
+        padding: 20px 15px;
+    }
+
+    .factura-superior {
+        flex-direction: column;
+    }
+
+    .factura-datos {
+        grid-template-columns: 1fr;
+    }
+
+    .factura-tabla {
+        font-size: 12px;
+    }
+
+    .factura-tabla th,
+    .factura-tabla td {
+        padding: 9px 5px;
+    }
+}
+
+@media print {
+    body {
+        background: white !important;
+    }
+
+    #navbar,
+    .factura-acciones,
+    .mensaje-factura {
+        display: none !important;
+    }
+
+    .factura-contenedor {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+    }
+
+    .factura-documento {
+        border: none;
+        box-shadow: none;
+        padding: 15px;
+    }
+}
+
+
+
+
+
+/* ========================================
+   HISTORIAL DE FACTURAS
+======================================== */
+
+.historial-facturas-contenedor {
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.historial-facturas-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.historial-facturas-encabezado h1 {
+    color: #1b7f74;
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.historial-facturas-encabezado p {
+    color: #777;
+    margin: 0;
+}
+
+.historial-facturas-documento {
+    background: #fff;
+    border: 1px solid #e7e2d8;
+    border-radius: 17px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.historial-facturas-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.historial-facturas-titulo h2 {
+    color: #253b3b;
+    font-size: 23px;
+    margin: 0;
+}
+
+.historial-facturas-titulo span {
+    color: #777;
+    font-size: 14px;
+}
+
+.factura-registro {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 0.9fr auto;
+    align-items: center;
+    gap: 25px;
+    padding: 25px 0;
+    border-top: 1px solid #e9e2d8;
+}
+
+.factura-registro-codigo,
+.factura-registro-fecha,
+.factura-registro-total {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.factura-registro-codigo span,
+.factura-registro-fecha span,
+.factura-registro-total > span:first-child {
+    color: #888;
+    font-size: 14px;
+}
+
+.factura-registro-codigo strong,
+.factura-registro-fecha strong,
+.factura-registro-total strong {
+    color: #243d3c;
+    font-size: 17px;
+}
+
+.factura-registro-estado {
+    display: inline-block;
+    width: fit-content;
+    padding: 9px 15px;
+    border-radius: 25px;
+    background: #e1f3e9;
+    color: #16804b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-ver-factura {
+    display: inline-block;
+    padding: 14px 20px;
+    border-radius: 8px;
+    background: #1b7f74;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+.btn-ver-factura:hover {
+    background: #14645c;
+}
+
+.facturas-cargando,
+.facturas-vacias,
+.facturas-error {
+    text-align: center;
+    padding: 45px 20px;
+    color: #777;
+}
+
+.facturas-vacias h3,
+.facturas-error h3 {
+    color: #1b7f74;
+}
+
+.facturas-vacias a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #1b7f74;
+    font-weight: 600;
+}
+
+.facturas-error {
+    color: #b42318;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 850px) {
+
+    .factura-registro {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .factura-registro-accion {
+        grid-column: 1 / -1;
+    }
+
+    .btn-ver-factura {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .historial-facturas-contenedor {
+        margin: 20px auto;
+        padding: 12px;
+    }
+
+    .historial-facturas-documento {
+        padding: 20px;
+    }
+
+    .historial-facturas-encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .historial-facturas-titulo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .factura-registro {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .factura-registro-accion {
+        grid-column: auto;
+    }
+
+}

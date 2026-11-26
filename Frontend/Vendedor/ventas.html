@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ventas y Facturas — MueblExpress Vendedor</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="dashboard.html">MueblExpress <small>Panel de Vendedor</small></a>
+    <div class="topbar-der">
+      <span class="usuario-info" id="info-vendedor">Vendedor</span>
+      <button type="button" id="btn-salir" class="btn btn-secundario">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="dashboard.html">Resumen</a>
+    <a href="productos.html">Inventario y Productos</a>
+    <a href="ventas.html" aria-current="page">Ventas y Facturas</a>
+  </nav>
+
+  <section class="banner banner--ventas">
+    <h1>Historial de Ventas y Facturación</h1>
+    <p>Consulta las órdenes registradas y verifica el desglose por factura.</p>
+  </section>
+
+  <main class="pagina">
+    <div id="aviso-ventas" class="aviso" role="status" hidden></div>
+
+    <section class="barra-acciones" aria-label="Búsqueda y filtrado de facturas">
+      <form id="form-buscar-factura" class="filtros" novalidate>
+        <label for="input-codigo-factura">Código de Factura:</label>
+        <input type="number" id="input-codigo-factura" min="1" step="1" placeholder="Ej. 101" required>
+        <button type="submit" class="btn btn-pequeno">Consultar Factura</button>
+      </form>
+
+      <div class="filtros">
+        <label for="filtro-estado-venta">Estado:</label>
+        <select id="filtro-estado-venta">
+          <option value="">Todos</option>
+          <option value="Confirmado">Confirmado</option>
+          <option value="Pendiente">Pendiente</option>
+          <option value="Cancelado">Cancelado</option>
+        </select>
+        <button type="button" id="btn-recargar-ventas" class="btn btn-secundario btn-pequeno">Recargar</button>
+      </div>
+    </section>
+
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>ID Venta</th><th>Código Factura</th><th>Comprador</th><th>Correo</th>
+            <th>Fecha</th><th>Monto Total</th><th>Estado</th><th>Método Pago</th><th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-ventas">
+          <tr><td colspan="9">Cargando historial de ventas...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">MueblExpress © 2026 · Panel de vendedor</footer>
+
+  <!-- Modal Detalle de Factura -->
+  <div id="modal-factura" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-factura" hidden>
+    <div class="modal-caja modal-caja-grande">
+      <div class="modal-cabecera">
+        <h2 id="titulo-modal-factura">Factura #</h2>
+        <button type="button" id="btn-cerrar-modal-factura" class="btn btn-secundario btn-pequeno">Cerrar</button>
+      </div>
+
+      <div id="resumen-cabecera-factura" class="resumen-factura"></div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th><th>Categoría</th><th>Cantidad</th><th>Precio Unit.</th><th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-detalle-factura"></tbody>
+        </table>
+      </div>
+
+      <div class="total-factura" id="factura-monto-total">Total: $0.00</div>
+
+      <div class="modal-pie">
+        <button type="button" id="btn-imprimir-factura" class="btn btn-roble">Imprimir Comprobante</button>
+        <button type="button" id="btn-cerrar-factura-pie" class="btn btn-secundario">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ventas.js"></script>
+</body>
+</html>

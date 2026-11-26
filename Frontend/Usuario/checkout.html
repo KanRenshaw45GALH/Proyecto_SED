@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finalizar compra | MueblExpress</title>
+
+    <!-- Estilos generales -->
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <!-- Estilos de Checkout -->
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+
+<body>
+
+    <!-- Navbar compartido -->
+    <header id="navbar"></header>
+
+    <main class="checkout-contenedor">
+
+        <div class="checkout-encabezado">
+            <h1>Finalizar compra</h1>
+            <p>Revisa tu pedido y selecciona tu método de pago.</p>
+        </div>
+
+        <div class="checkout-contenido">
+
+            <!-- Resumen del pedido -->
+            <section class="checkout-resumen">
+
+                <h2>Resumen de tu pedido</h2>
+
+                <div id="checkout-productos">
+                    <p class="checkout-cargando">
+                        Cargando productos...
+                    </p>
+                </div>
+
+                <div class="checkout-total">
+                    <span>Total de la compra</span>
+                    <strong id="checkout-total">$0.00</strong>
+                </div>
+
+            </section>
+
+            <!-- Selección de pago -->
+            <section class="checkout-pago">
+
+                <h2>Método de pago</h2>
+
+                <p class="checkout-descripcion">
+                    Selecciona cómo deseas realizar tu pago.
+                </p>
+
+                <div class="metodos-pago">
+
+                    <label class="metodo-opcion">
+
+                        <input
+                            type="radio"
+                            name="metodoPago"
+                            value="Tarjeta"
+                            checked
+                        >
+
+                        <span class="metodo-icono">💳</span>
+
+                        <span class="metodo-informacion">
+                            <strong>Tarjeta</strong>
+                            <small>Pago simulado con tarjeta</small>
+                        </span>
+
+                    </label>
+
+                    <label class="metodo-opcion">
+
+                        <input
+                            type="radio"
+                            name="metodoPago"
+                            value="Bitcoin"
+                        >
+
+                        <span class="metodo-icono">₿</span>
+
+                        <span class="metodo-informacion">
+                            <strong>Bitcoin</strong>
+                            <small>Pago simulado con Bitcoin</small>
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <!-- Formulario dinámico de pago -->
+                <div id="datos-pago">
+
+                    <!-- Los campos se mostrarán con JavaScript -->
+
+                </div>
+
+                <p id="checkout-mensaje" class="checkout-mensaje"></p>
+
+                <button
+                    type="button"
+                    id="btn-confirmar-compra"
+                    class="btn-confirmar-compra"
+                >
+                    Confirmar compra
+                </button>
+
+                <a href="index.html" class="checkout-volver">
+                    Seguir comprando
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/Navbar.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/checkout.js"></script>
+
+    //ping -c 4 192.168.56.10
+
+</body>
+</html>
