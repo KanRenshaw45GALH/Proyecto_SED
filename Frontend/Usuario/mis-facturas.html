@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis facturas | MueblExpress</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/mis-facturas.css">
+</head>
+<body>
+
+    <header id="navbar"></header>
+
+    <main class="historial-facturas-contenedor">
+
+        <div class="historial-facturas-encabezado">
+            <div>
+                <h1>Mis facturas</h1>
+                <p>Consulta y descarga las facturas de tus compras.</p>
+            </div>
+
+            <a href="mis-compras.html" class="btn-volver">
+                ← Volver a mis compras
+            </a>
+        </div>
+
+        <section class="historial-facturas-documento">
+
+            <div class="historial-facturas-titulo">
+                <h2>Historial de facturas</h2>
+                <span id="cantidadFacturas">Cargando...</span>
+            </div>
+
+            <div id="listaFacturas">
+
+                <p class="facturas-cargando">
+                    Cargando tus facturas...
+                </p>
+
+            </div>
+
+            <p id="mensajeFacturas" class="mensaje-facturas"></p>
+
+        </section>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/Navbar.js"></script>
+    <script src="js/mis-facturas.js"></script>
+
+
+</body>
+</html>

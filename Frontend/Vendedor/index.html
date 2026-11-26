@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MueblExpress — Portal de Vendedor</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">MueblExpress <small>Portal de Vendedor</small></span>
+  </header>
+
+  <section class="banner banner--login">
+    <h1>Iniciar sesión</h1>
+    <p>Gestión de catálogo, control de existencias y consulta de facturación.</p>
+  </section>
+
+  <main class="login-caja">
+    <form id="form-login" class="panel" novalidate>
+      <h2>Acceso</h2>
+      <div id="aviso-login" class="aviso aviso-error" role="alert" hidden></div>
+
+      <div class="campo">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="vendedor@mueblexpress.com" required autocomplete="email">
+      </div>
+
+      <div class="campo">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" id="btn-ingresar" class="btn">Ingresar al panel</button>
+    </form>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

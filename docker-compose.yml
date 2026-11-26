@@ -1,0 +1,84 @@
+services:
+
+  # ---------------------------------
+  # 1. SERVIDOR SQL SERVER
+  # ---------------------------------
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: muelexpress_sqlserver
+    ports:
+      - "14330:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: ${MSSQL_PID}
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    volumes:
+      - sql_data:/var/opt/mssql
+    networks:
+      - muelexpress_network
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/1433'"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    restart: unless-stopped
+
+  # ---------------------------------
+  # 2. INICIALIZACIÓN DE LA BASE DE DATOS
+  # ---------------------------------
+  db-init:
+    build:
+      context: .
+      dockerfile: Backend/Dockerfile
+    container_name: muelexpress_db_init
+    command: ["node", "init-db.js"]
+    env_file:
+      - .env.docker
+    environment:
+      DB_USER: sa
+      DB_PASSWORD: ${MSSQL_SA_PASSWORD}
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - muelexpress_network
+    restart: "no"
+
+  # ---------------------------------
+  # 3. APLICACIÓN WEB
+  # ---------------------------------
+  web:
+    build:
+      context: .
+      dockerfile: Backend/Dockerfile
+    container_name: muelexpress_web
+    env_file:
+      - .env.docker
+    environment:
+      DB_USER: ${DB_APP_USER}
+      DB_PASSWORD: ${DB_APP_PASSWORD}
+    ports:
+      - "3126:3126"
+    volumes:
+      - product_images:/Frontend/Imagenes/Productos
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    networks:
+      - muelexpress_network
+    restart: unless-stopped
+
+# ---------------------------------
+# VOLÚMENES PERSISTENTES
+# ---------------------------------
+volumes:
+  sql_data:
+  product_images:
+
+# ---------------------------------
+# RED INTERNA
+# ---------------------------------
+networks:
+  muelexpress_network:
+    driver: bridge

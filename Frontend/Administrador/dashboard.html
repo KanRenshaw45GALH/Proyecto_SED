@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | MueblExpress Admin</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="dashboard.html">MueblExpress</a>
+    <button id="btn-salir" class="btn btn-secundario" type="button">Cerrar sesión</button>
+  </header>
+
+  <nav class="nav" aria-label="Principal">
+    <a href="dashboard.html" aria-current="page">Dashboard</a>
+    <a href="productos.html">Productos</a>
+    <a href="usuarios.html">Usuarios</a>
+  </nav>
+
+  <section class="banner banner--sala">
+    <h1 id="saludo">Bienvenido</h1>
+    <p>Elige una sección para empezar.</p>
+  </section>
+
+  <main class="layout" style="grid-template-columns: 1fr;">
+    <div class="tarjetas">
+      <a class="tarjeta" href="productos.html">
+        <h3>Productos</h3>
+        <p>Catálogo, precios y existencias.</p>
+      </a>
+      <a class="tarjeta azul" href="usuarios.html">
+        <h3>Usuarios</h3>
+        <p>Administra quién accede al panel.</p>
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer">MueblExpress © 2026 · Panel de administración</footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+  const usuario = Auth.proteger();
+  if (usuario) {
+    document.getElementById('saludo').textContent = 'Bienvenido, ' + usuario.Nombre;
+  }
+  document.getElementById('btn-salir').addEventListener('click', () => {
+    Auth.cerrarSesion();
+  });
+  </script>
+</body>
+</html>

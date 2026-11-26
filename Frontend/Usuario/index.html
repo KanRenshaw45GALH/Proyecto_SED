@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Descubre muebles para tu hogar en MueblExpress. Encuentra productos para sala, comedor, dormitorio y patio."
+    >
+
+    <title>Inicio | MueblExpress</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         BARRA DE NAVEGACIÓN
+    ====================================== -->
+
+    <header id="navbar"></header>
+
+
+    <!-- =====================================
+         BANNER PRINCIPAL
+    ====================================== -->
+
+    <main>
+
+        <section class="inicio-hero">
+
+            <div class="inicio-hero-contenido">
+
+                <span class="inicio-etiqueta">
+                    BIENVENIDO A MUEBLEXPRESS
+                </span>
+
+                <h1>
+                    Dale vida a tu hogar
+                    con muebles que inspiran.
+                </h1>
+
+                <p>
+                    Descubre nuestra colección de muebles para cada espacio.
+                    Calidad, comodidad y estilo en un solo lugar.
+                </p>
+
+                <a href="Productos.html" class="inicio-btn">
+                    Explorar catálogo
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CATEGORÍAS
+        ====================================== -->
+
+        <section class="inicio-categorias">
+
+            <div class="inicio-titulo-seccion">
+
+                <span>ENCUENTRA LO QUE NECESITAS</span>
+
+                <h2>
+                    Explora nuestras categorías
+                </h2>
+
+                <p>
+                    Cada espacio merece muebles que lo hagan especial.
+                </p>
+
+            </div>
+
+
+            <div class="inicio-grid-categorias">
+
+                <a
+                    href="Productos.html?categoria=Sala"
+                    class="inicio-categoria categoria-sala"
+                >
+
+                    <div class="categoria-contenido">
+
+                        <h3>Sala</h3>
+
+                        <p>
+                            Comodidad y estilo para compartir.
+                        </p>
+
+                        <span>Explorar categoría →</span>
+
+                    </div>
+
+                </a>
+
+
+                <a
+                    href="Productos.html?categoria=Comedor"
+                    class="inicio-categoria categoria-comedor"
+                >
+
+                    <div class="categoria-contenido">
+
+                        <h3>Comedor</h3>
+
+                        <p>
+                            Espacios para disfrutar juntos.
+                        </p>
+
+                        <span>Explorar categoría →</span>
+
+                    </div>
+
+                </a>
+
+
+                <a
+                    href="Productos.html?categoria=Dormitorio"
+                    class="inicio-categoria categoria-dormitorio"
+                >
+
+                    <div class="categoria-contenido">
+
+                        <h3>Dormitorio</h3>
+
+                        <p>
+                            Descanso y tranquilidad.
+                        </p>
+
+                        <span>Explorar categoría →</span>
+
+                    </div>
+
+                </a>
+
+
+                <a
+                    href="Productos.html?categoria=Patio"
+                    class="inicio-categoria categoria-patio"
+                >
+
+                    <div class="categoria-contenido">
+
+                        <h3>Patio</h3>
+
+                        <p>
+                            Disfruta tus espacios exteriores.
+                        </p>
+
+                        <span>Explorar categoría →</span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PRODUCTOS DESTACADOS
+        ====================================== -->
+
+        <section class="inicio-destacados">
+
+            <div class="inicio-titulo-seccion">
+
+                <span>DESCUBRE NUESTRA COLECCIÓN</span>
+
+                <h2>
+                    Productos destacados
+                </h2>
+
+                <p>
+                    Conoce algunos de los muebles disponibles en nuestra tienda.
+                </p>
+
+            </div>
+
+
+            <!-- Mensajes de carga y errores -->
+
+            <p
+                id="estado-destacados"
+                class="inicio-estado"
+                role="status"
+            >
+                Cargando productos...
+            </p>
+
+
+            <!-- Productos cargados desde SQL Server -->
+
+            <div
+                id="grid-destacados"
+                class="inicio-grid-productos"
+                aria-live="polite"
+            ></div>
+
+
+            <div class="inicio-ver-catalogo">
+
+                <a href="Productos.html" class="inicio-btn-secundario">
+                    Ver catálogo completo
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             INFORMACIÓN DE LA TIENDA
+        ====================================== -->
+
+        <section class="inicio-beneficios">
+
+            <div class="inicio-beneficio">
+
+                <span class="beneficio-icono">🏡</span>
+
+                <h3>Para cada espacio</h3>
+
+                <p>
+                    Encuentra muebles para transformar cada rincón de tu hogar.
+                </p>
+
+            </div>
+
+
+            <div class="inicio-beneficio">
+
+                <span class="beneficio-icono">🪑</span>
+
+                <h3>Variedad de productos</h3>
+
+                <p>
+                    Explora diferentes estilos y categorías de muebles.
+                </p>
+
+            </div>
+
+
+            <div class="inicio-beneficio">
+
+                <span class="beneficio-icono">✨</span>
+
+                <h3>Tu hogar, tu estilo</h3>
+
+                <p>
+                    Elige los productos que mejor se adapten a tus espacios.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         CARRITO DE COMPRAS
+    ====================================== -->
+
+    <div id="overlay-carrito" class="overlay"></div>
+
+
+    <aside
+        id="panel-carrito"
+        class="panel-carrito"
+        aria-hidden="true"
+        aria-label="Carrito de compras"
+    >
+
+        <header class="panel-cab">
+
+            <h2>Tu carrito</h2>
+
+            <button
+                id="cerrar-carrito"
+                class="icono"
+                type="button"
+                aria-label="Cerrar carrito"
+            >
+                ✕
+            </button>
+        </header>
+
+        <div id="carrito-lista" class="carrito-lista"></div>
+
+
+        <footer class="panel-pie">
+            <div class="total">
+                <span>Total</span>
+                <strong id="carrito-total">$0.00</strong>
+            </div>
+
+            <p
+                id="carrito-msg"
+                class="estado"
+                role="status"
+            ></p>
+
+            <button
+                id="btn-finalizar"
+                class="btn btn-oro"
+                type="button"
+            >
+                Finalizar compra
+            </button>
+
+            <button
+                id="btn-vaciar"
+                class="btn-link"
+                type="button"
+            >
+                Vaciar carrito
+            </button>
+        </footer>
+    </aside>
+
+
+    <footer class="inicio-footer">
+        <div class="inicio-footer-contenido">
+
+            <div>
+                <h2>MueblExpress</h2>
+                <p>
+                    Creamos espacios donde cada momento se siente como hogar.
+                </p>
+            </div>
+
+            <div>
+                <h3>Explora</h3>
+                <a href="index.html">Inicio</a>
+                <a href="Productos.html">Productos</a>
+            </div>
+
+            <div>
+                <h3>Categorías</h3>
+                <a href="Productos.html?categoria=Sala">Sala</a>
+                <a href="Productos.html?categoria=Comedor">Comedor</a>
+                <a href="Productos.html?categoria=Dormitorio">Dormitorio</a>
+                <a href="Productos.html?categoria=Patio">Patio</a>
+            </div>
+        </div>
+
+        <div class="inicio-copyright">
+            <p>
+                MueblExpress © 2026. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+
+    <script src="js/api.js"></script>
+    <script src="js/Navbar.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/carritoPanel.js"></script>
+    <script src="js/inicio.js"></script>
+
+    //ssh usuario@192.168.56.10
+
+</body>
+
+</html>

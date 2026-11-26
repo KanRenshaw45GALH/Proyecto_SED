@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios | MueblExpress</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <div class="topbar">
+            <a href="dashboard.html" class="logo">MueblExpress</a>
+            <a href="dashboard.html" class="btn btn-secundario">← Regresar al panel</a>
+        </div>
+        <nav class="nav" aria-label="Navegación de administrador">
+            <a href="dashboard.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="usuarios.html" aria-current="page">Usuarios</a>
+        </nav>
+    </header>
+
+    <main class="usuarios-admin">
+
+        <section class="usuarios-encabezado">
+            <div>
+                <span class="usuarios-etiqueta">ADMINISTRACIÓN</span>
+                <h1>Gestión de usuarios</h1>
+                <p>Consulta y administra los usuarios registrados en MueblExpress.</p>
+            </div>
+
+            <button id="btn-actualizar-usuarios" type="button">
+                ↻ Actualizar lista
+            </button>
+        </section>
+
+        <section class="usuarios-resumen">
+            <article class="usuario-indicador">
+                <span>Total de usuarios</span>
+                <strong id="total-usuarios">0</strong>
+            </article>
+
+            <article class="usuario-indicador">
+                <span>Compradores</span>
+                <strong id="total-compradores">0</strong>
+            </article>
+
+            <article class="usuario-indicador">
+                <span>Vendedores</span>
+                <strong id="total-vendedores">0</strong>
+            </article>
+
+            <article class="usuario-indicador">
+                <span>Administradores</span>
+                <strong id="total-administradores">0</strong>
+            </article>
+        </section>
+
+        <section class="usuarios-tabla-contenedor">
+
+            <div class="usuarios-tabla-encabezado">
+                <h2>Usuarios registrados</h2>
+
+                <input
+                    type="search"
+                    id="buscar-usuario"
+                    placeholder="Buscar por nombre, correo o rol..."
+                >
+            </div>
+
+            <div id="estado-usuarios" class="usuarios-estado">
+                Cargando usuarios...
+            </div>
+
+            <div class="tabla-desplazable">
+                <table class="tabla-usuarios">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre completo</th>
+                            <th>Correo electrónico</th>
+                            <th>Teléfono</th>
+                            <th>Rol</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla-usuarios-body"></tbody>
+                </table>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Ventana para cambiar el rol -->
+    <div id="modal-rol" class="modal-usuario" hidden>
+        <div class="modal-usuario-contenido">
+
+            <button
+                type="button"
+                class="modal-cerrar"
+                id="cerrar-modal-rol"
+                aria-label="Cerrar">
+                &times;
+            </button>
+
+            <span class="modal-etiqueta">GESTIÓN DE PERMISOS</span>
+            <h2>Modificar rol</h2>
+
+            <p id="nombre-usuario-rol" class="modal-descripcion"></p>
+
+            <form id="form-rol">
+
+                <input type="hidden" id="id-usuario-rol">
+
+                <label for="nuevo-rol">Selecciona el nuevo rol</label>
+
+                <select id="nuevo-rol" required>
+                    <option value="Comprador">Comprador</option>
+                    <option value="Vendedor">Vendedor</option>
+                    <option value="Administrador">Administrador</option>
+                </select>
+
+                <div id="aviso-rol" class="modal-aviso" hidden></div>
+
+                <div class="modal-acciones">
+                    <button
+                        type="button"
+                        class="btn-modal btn-cancelar"
+                        id="cancelar-modal-rol">
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-modal btn-confirmar">
+                        Guardar cambios
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Ventana para confirmar la desactivación -->
+    <div id="modal-eliminar" class="modal-usuario" hidden>
+        <div class="modal-usuario-contenido modal-eliminar-contenido">
+
+            <button
+                type="button"
+                class="modal-cerrar"
+                id="cerrar-modal-eliminar"
+                aria-label="Cerrar">
+                &times;
+            </button>
+
+            <span class="modal-etiqueta modal-etiqueta-peligro">
+                CONFIRMACIÓN DE SEGURIDAD
+            </span>
+
+            <h2>Desactivar usuario</h2>
+
+            <p id="nombre-usuario-eliminar" class="modal-descripcion"></p>
+
+            <p class="texto-seguridad">
+                Para confirmar esta operación, ingresa tu contraseña de administrador.
+            </p>
+
+            <form id="form-eliminar">
+
+                <input type="hidden" id="id-usuario-eliminar">
+
+                <label for="password-administrador">
+                    Contraseña de administrador
+                </label>
+
+                <input
+                    type="password"
+                    id="password-administrador"
+                    placeholder="Ingresa tu contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <div id="aviso-eliminar" class="modal-aviso" hidden></div>
+
+                <div class="modal-acciones">
+                    <button
+                        type="button"
+                        class="btn-modal btn-cancelar"
+                        id="cancelar-modal-eliminar">
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-modal btn-peligro">
+                        Confirmar desactivación
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/usuarios.js"></script>
+
+</body>
+</html>
